@@ -303,7 +303,7 @@ router.post(
       const resetUrl = appUrl(`/reset-password?token=${rawToken}`);
       await sendMail({
         to: user.email,
-        subject: "Reset your PetroCademia password",
+        subject: "Reset your PetroAcademy password",
         text: [
           `Hi ${user.full_name ?? user.name ?? "there"},`,
           ``,

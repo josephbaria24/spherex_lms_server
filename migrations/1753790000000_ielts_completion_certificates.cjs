@@ -1,5 +1,5 @@
 /**
- * Certificate of completion for PetroCademia IELTS preparation (not an official IELTS result).
+ * Certificate of completion for PetroAcademy IELTS preparation (not an official IELTS result).
  * @type {import('node-pg-migrate').MigrationBuilder}
  */
 exports.shorthands = undefined;

@@ -653,7 +653,7 @@ export async function issueIeltsCertificate(userId: string): Promise<StoredCert>
     userId,
     type: "certificate.issued",
     title: "IELTS preparation certificate",
-    body: `Your PetroCademia certificate of completion is ready. Serial ${issued.serial_number}.`,
+    body: `Your PetroAcademy certificate of completion is ready. Serial ${issued.serial_number}.`,
     link: "/ielts#certificate",
     referenceId: issued.id,
   }).catch(() => {});
@@ -723,10 +723,13 @@ export async function lookupCertificateBySerial(
       title: "IELTS Preparation",
       issuer: "Petrosphere Incorporated",
       disclaimer:
-        "Certificate of completion for PetroCademia IELTS preparation. This is not an official IELTS result. Official IELTS scores are issued only by the British Council, IDP, or Cambridge.",
+        "Certificate of completion for PetroAcademy IELTS preparation. This is not an official IELTS result. Official IELTS scores are issued only by the British Council, IDP, or Cambridge.",
       results: ieltsRow.results ?? [],
     };
   }
+
+  const { ensureCertificateHoldSupport } = await import("./certificates.js");
+  await ensureCertificateHoldSupport();
 
   const course = await query<{
     serial_number: string;
@@ -741,7 +744,8 @@ export async function lookupCertificateBySerial(
        FROM certificates cert
        JOIN users u ON u.id = cert.user_id
        LEFT JOIN courses c ON c.id = cert.course_id
-      WHERE upper(cert.serial_number) = $1`,
+      WHERE upper(cert.serial_number) = $1
+        AND COALESCE(cert.status, 'released') = 'released'`,
     [normalized],
   );
   const courseRow = course.rows[0];
@@ -755,7 +759,7 @@ export async function lookupCertificateBySerial(
       title: courseRow.course_title ?? "Course",
       issuer: "Petrosphere Incorporated",
       disclaimer:
-        "Certificate of course completion issued by PetroCademia. It confirms training finished on this platform.",
+        "Certificate of course completion issued by PetroAcademy. It confirms training finished on this platform.",
     };
   }
 
@@ -773,8 +777,8 @@ export async function lookupCertificateBySerial(
       issuer: "Petrosphere Incorporated",
       disclaimer:
         legacy.source === "legacy"
-          ? "Certificate of completion from Petrosphere eLearning (previous platform). Verified in the PetroCademia certificate registry."
-          : "Certificate of course completion issued by PetroCademia. It confirms training finished on this platform.",
+          ? "Certificate of completion from Petrosphere eLearning (previous platform). Verified in the PetroAcademy certificate registry."
+          : "Certificate of course completion issued by PetroAcademy. It confirms training finished on this platform.",
       learner_email: legacy.learner_email,
     };
   } catch {
@@ -793,7 +797,7 @@ export function buildIeltsCertificatePdf(cert: StoredCert): Promise<Buffer> {
     const pageWidth = doc.page.width;
     doc.rect(0, 0, pageWidth, 10).fill("#FF4B1A");
 
-    doc.fillColor("#1a1f2e").font("Helvetica-Bold").fontSize(12).text("PETROCADEMIA", 48, 36, {
+    doc.fillColor("#1a1f2e").font("Helvetica-Bold").fontSize(12).text("PETROACADEMY", 48, 36, {
       align: "center",
       width: pageWidth - 96,
     });
@@ -828,7 +832,7 @@ export function buildIeltsCertificatePdf(cert: StoredCert): Promise<Buffer> {
       .fillColor("#6b5c4f")
       .font("Helvetica")
       .fontSize(11)
-      .text("passed the PetroCademia IELTS preparation tests listed below.", 48, 196, {
+      .text("passed the PetroAcademy IELTS preparation tests listed below.", 48, 196, {
         align: "center",
         width: pageWidth - 96,
       });
@@ -879,7 +883,7 @@ export function buildIeltsCertificatePdf(cert: StoredCert): Promise<Buffer> {
       .fontSize(8)
       .fillColor("#8a7d72")
       .text(
-        "Practice bands are PetroCademia estimates from these drills. This certificate is not an official IELTS Test Report Form. Official IELTS scores are issued only by the British Council, IDP, or Cambridge.",
+        "Practice bands are PetroAcademy estimates from these drills. This certificate is not an official IELTS Test Report Form. Official IELTS scores are issued only by the British Council, IDP, or Cambridge.",
         48,
         footerY,
         { width: pageWidth - 96, align: "center" },

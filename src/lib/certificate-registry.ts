@@ -257,6 +257,14 @@ export async function upsertRegistryEntry(input: {
 
 export async function syncLmsCertificatesIntoRegistry(): Promise<number> {
   await ensureCertificateRegistryTables();
+  const { ensureCertificateHoldSupport } = await import("./certificates.js");
+  await ensureCertificateHoldSupport();
+  await query(
+    `DELETE FROM certificate_registry r
+      USING certificates cert
+      WHERE r.lms_certificate_id = cert.id
+        AND cert.status = 'held'`,
+  );
   const result = await query(
     `INSERT INTO certificate_registry (
        serial_number, course_title, learner_name, learner_email, issued_at, source,
@@ -275,6 +283,7 @@ export async function syncLmsCertificatesIntoRegistry(): Promise<number> {
        JOIN users u ON u.id = cert.user_id
        LEFT JOIN courses c ON c.id = cert.course_id
       WHERE cert.serial_number IS NOT NULL
+        AND COALESCE(cert.status, 'released') = 'released'
      ON CONFLICT (serial_number) DO UPDATE SET
        course_title = EXCLUDED.course_title,
        learner_name = EXCLUDED.learner_name,

@@ -112,7 +112,7 @@ async function main() {
   await ensureUser({
     email: "admin@spherex.local",
     password: "Admin123!",
-    fullName: "PetroCademia Admin",
+    fullName: "PetroAcademy Admin",
     role: "admin",
   });
 
@@ -159,7 +159,7 @@ async function main() {
     name: "TESDA",
     slug: "tesda",
     description:
-      "Technical Skills Development Authority - national certification and skills programs on PetroCademia (coming soon).",
+      "Technical Skills Development Authority - national certification and skills programs on PetroAcademy (coming soon).",
     industry: "Technical Education",
     status: "pending",
     teacherJoinCode: "TESDA-DEMO",

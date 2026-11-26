@@ -1,6 +1,6 @@
 import { query } from "../config/db.js";
 import { ensureCertificateTemplatesTable } from "./certificate-template.js";
-import { issueCertificateIfNeeded } from "./certificates.js";
+import { ensureCertificateHoldSupport, issueCertificateIfNeeded } from "./certificates.js";
 import { HttpError } from "../utils/httpError.js";
 
 function parseScormTimeToSeconds(value: string | null | undefined): number {
@@ -40,6 +40,7 @@ function countInteractions(cmi: unknown): { total: number; correct: number } {
 
 export async function getCourseCompletionSummary(userId: string, courseId: string) {
   await ensureCertificateTemplatesTable();
+  await ensureCertificateHoldSupport();
 
   const enrollment = await query<{
     id: string;
@@ -114,9 +115,11 @@ export async function getCourseCompletionSummary(userId: string, courseId: strin
       id: string;
       serial_number: string | null;
       issued_at: Date;
+      status: string;
       has_template: boolean;
     }>(
       `SELECT cert.id, cert.serial_number, cert.issued_at,
+              COALESCE(cert.status, 'released') AS status,
               EXISTS (
                 SELECT 1 FROM certificate_templates ct
                  WHERE ct.course_id = cert.course_id
@@ -184,6 +187,7 @@ export async function getCourseCompletionSummary(userId: string, courseId: strin
           id: cert.id,
           serial_number: cert.serial_number,
           issued_at: cert.issued_at.toISOString(),
+          status: cert.status === "held" ? "held" : "released",
           has_template: cert.has_template,
           pdf_url: `/api/lms/certificates/${cert.id}/pdf`,
         }

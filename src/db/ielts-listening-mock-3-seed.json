@@ -1,0 +1,644 @@
+{
+  "source": "WpProQuiz_export_1795661531.wpq (LISTENING MOCK TEST 3). Q29–Q30 complete the Questions 28–30 block (Franklin; Tuesday 5.00pm).",
+  "quiz": {
+    "group_subject": "Listening",
+    "title": "IELTS Listening — Mock Test 3",
+    "description": "Full Academic Listening mock (Sections 1–4). Audio stays at the top — type or select your answers as you listen.",
+    "exam_type": "IELTS",
+    "category": "Listening - Mock Test",
+    "passing_score": 60,
+    "time_limit_seconds": 2400,
+    "audio_url": "/media/ielts/test-3-recording.mp3",
+    "questions": [
+      {
+        "prompt": "SECTION 1 Questions 1 – 10\n\nQuestions 1 – 5\nComplete the form below.\nWrite **NO MORE THAN ONE WORD OR A NUMBER** for each answer.\n\nWestley Public Library — address street\n\n53 [[blank]], Finsbury",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "green street"
+      },
+      {
+        "prompt": "Questions 1 – 5\nWrite **NO MORE THAN ONE WORD OR A NUMBER** for each answer.\n\nPostcode\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "7434"
+      },
+      {
+        "prompt": "Questions 1 – 5\nWrite **NO MORE THAN ONE WORD OR A NUMBER** for each answer.\n\nDate of birth: 8th July [[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "1976"
+      },
+      {
+        "prompt": "Questions 1 – 5\nWrite **NO MORE THAN ONE WORD OR A NUMBER** for each answer.\n\nMobile tel\n\nNote: Answer with no space.\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "06634 982 746"
+          },
+          {
+            "id": "a2",
+            "text": "06634 982746"
+          },
+          {
+            "id": "a3",
+            "text": "06634982 746"
+          }
+        ],
+        "correct_option_id": "06634982746"
+      },
+      {
+        "prompt": "Questions 1 – 5\nWrite **NO MORE THAN ONE WORD OR A NUMBER** for each answer.\n\nProof of residence provided\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "an addressed letter"
+          },
+          {
+            "id": "a2",
+            "text": "addressed letter"
+          },
+          {
+            "id": "a3",
+            "text": "a letter"
+          }
+        ],
+        "correct_option_id": "letter"
+      },
+      {
+        "prompt": "Questions 6 – 8\nCircle THREE letters **A – F**.\n\nWhat type of books does Peter like?\n\n6. [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "d"
+          },
+          {
+            "id": "a2",
+            "text": "e"
+          },
+          {
+            "id": "a3",
+            "text": "D"
+          },
+          {
+            "id": "a4",
+            "text": "E"
+          }
+        ],
+        "correct_option_id": "b"
+      },
+      {
+        "prompt": "Questions 6 – 8\nCircle THREE letters **A – F**.\n\n7. [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "b"
+          },
+          {
+            "id": "a2",
+            "text": "e"
+          },
+          {
+            "id": "a3",
+            "text": "B"
+          },
+          {
+            "id": "a4",
+            "text": "E"
+          }
+        ],
+        "correct_option_id": "d"
+      },
+      {
+        "prompt": "Questions 6 – 8\nCircle THREE letters **A – F**.\n\n8. [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "b"
+          },
+          {
+            "id": "a2",
+            "text": "d"
+          },
+          {
+            "id": "a3",
+            "text": "B"
+          },
+          {
+            "id": "a4",
+            "text": "D"
+          }
+        ],
+        "correct_option_id": "e"
+      },
+      {
+        "prompt": "Questions 9 and 10\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nHow much does it cost to join the library?\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "nothing"
+          }
+        ],
+        "correct_option_id": "free"
+      },
+      {
+        "prompt": "Questions 9 and 10\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nHow much does it cost to rent a DVD?\n\n$[[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "$6"
+          },
+          {
+            "id": "a2",
+            "text": "six"
+          }
+        ],
+        "correct_option_id": "6"
+      },
+      {
+        "prompt": "Questions 11 – 14\nList FOUR reasons given for people needing blood transfusions.\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\n11. [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "burns"
+          },
+          {
+            "id": "a2",
+            "text": "heart surgery"
+          },
+          {
+            "id": "a3",
+            "text": "organ transplants"
+          },
+          {
+            "id": "a4",
+            "text": "transplants"
+          },
+          {
+            "id": "a5",
+            "text": "patients with leukemia"
+          },
+          {
+            "id": "a6",
+            "text": "patients with leukaemia"
+          },
+          {
+            "id": "a7",
+            "text": "patients with cancer"
+          },
+          {
+            "id": "a8",
+            "text": "premature babies"
+          }
+        ],
+        "correct_option_id": "accidents"
+      },
+      {
+        "prompt": "Questions 11 – 14\nList FOUR reasons given for people needing blood transfusions.\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\n12. [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "accidents"
+          },
+          {
+            "id": "a2",
+            "text": "heart surgery"
+          },
+          {
+            "id": "a3",
+            "text": "organ transplants"
+          },
+          {
+            "id": "a4",
+            "text": "transplants"
+          },
+          {
+            "id": "a5",
+            "text": "patients with leukemia"
+          },
+          {
+            "id": "a6",
+            "text": "patients with leukaemia"
+          },
+          {
+            "id": "a7",
+            "text": "patients with cancer"
+          },
+          {
+            "id": "a8",
+            "text": "premature babies"
+          }
+        ],
+        "correct_option_id": "burns"
+      },
+      {
+        "prompt": "Questions 11 – 14\nList FOUR reasons given for people needing blood transfusions.\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\n13. [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "accidents"
+          },
+          {
+            "id": "a2",
+            "text": "burns"
+          },
+          {
+            "id": "a3",
+            "text": "organ transplants"
+          },
+          {
+            "id": "a4",
+            "text": "transplants"
+          },
+          {
+            "id": "a5",
+            "text": "patients with leukemia"
+          },
+          {
+            "id": "a6",
+            "text": "patients with leukaemia"
+          },
+          {
+            "id": "a7",
+            "text": "patients with cancer"
+          },
+          {
+            "id": "a8",
+            "text": "premature babies"
+          }
+        ],
+        "correct_option_id": "heart surgery"
+      },
+      {
+        "prompt": "Questions 11 – 14\nList FOUR reasons given for people needing blood transfusions.\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\n14. [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "accidents"
+          },
+          {
+            "id": "a2",
+            "text": "burns"
+          },
+          {
+            "id": "a3",
+            "text": "heart surgery"
+          },
+          {
+            "id": "a4",
+            "text": "transplants"
+          },
+          {
+            "id": "a5",
+            "text": "patients with leukemia"
+          },
+          {
+            "id": "a6",
+            "text": "patients with leukaemia"
+          },
+          {
+            "id": "a7",
+            "text": "patients with cancer"
+          },
+          {
+            "id": "a8",
+            "text": "premature babies"
+          }
+        ],
+        "correct_option_id": "organ transplants"
+      },
+      {
+        "prompt": "Questions 15 – 20\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nRed blood cells — (15) [[blank]] to cells",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "carry oxygen"
+          }
+        ],
+        "correct_option_id": "carrying oxygen"
+      },
+      {
+        "prompt": "Questions 15 – 20\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nWhite blood cells — help patients' [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "defense system"
+          },
+          {
+            "id": "a2",
+            "text": "defence system"
+          }
+        ],
+        "correct_option_id": "immune system"
+      },
+      {
+        "prompt": "Questions 15 – 20\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nPlasma — [[blank]] the other blood parts",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "carries"
+          },
+          {
+            "id": "a2",
+            "text": "carry"
+          }
+        ],
+        "correct_option_id": "carrying"
+      },
+      {
+        "prompt": "Questions 15 – 20\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nGiving blood — Westley General Hospital, [[blank]] Department",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "outpatient"
+          },
+          {
+            "id": "a2",
+            "text": "out-patients"
+          }
+        ],
+        "correct_option_id": "outpatients"
+      },
+      {
+        "prompt": "Questions 15 – 20\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nBetween 9.00am and [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "4.30"
+          },
+          {
+            "id": "a2",
+            "text": "4:30pm"
+          },
+          {
+            "id": "a3",
+            "text": "4.30pm"
+          },
+          {
+            "id": "a4",
+            "text": "4.30 pm"
+          },
+          {
+            "id": "a5",
+            "text": "4:30 pm"
+          }
+        ],
+        "correct_option_id": "4:30"
+      },
+      {
+        "prompt": "Questions 15 – 20\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nMust be [[blank]] or over",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "seventeen"
+          }
+        ],
+        "correct_option_id": "17"
+      },
+      {
+        "prompt": "SECTION 3 Questions 21 – 30\n\nQuestions 21 – 27\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nOther computer labs can only be used by postgraduates and [[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "staff"
+      },
+      {
+        "prompt": "Questions 21 – 27\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nSalisbury lab location\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "the library"
+          }
+        ],
+        "correct_option_id": "library"
+      },
+      {
+        "prompt": "Questions 21 – 27\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nReservations: [[blank]] a day unless computers are free",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "two hours"
+          },
+          {
+            "id": "a2",
+            "text": "2 hrs"
+          },
+          {
+            "id": "a3",
+            "text": "2hours"
+          }
+        ],
+        "correct_option_id": "2 hours"
+      },
+      {
+        "prompt": "Questions 21 – 27\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nWrite reservation in book [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "pen"
+          }
+        ],
+        "correct_option_id": "in pen"
+      },
+      {
+        "prompt": "Questions 21 – 27\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nPassword\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "biology"
+      },
+      {
+        "prompt": "Questions 21 – 27\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nPick up print outs from [[blank]] in Franklin",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "the tray"
+          },
+          {
+            "id": "a2",
+            "text": "a tray"
+          }
+        ],
+        "correct_option_id": "tray"
+      },
+      {
+        "prompt": "Questions 21 – 27\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nPrinting costs\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "free"
+          },
+          {
+            "id": "a2",
+            "text": "0"
+          }
+        ],
+        "correct_option_id": "nothing"
+      },
+      {
+        "prompt": "Questions 28 – 30\nChoose the correct letters **A – C**.\n\n28. The introductory computer course that James decides to take is...",
+        "question_type": "multiple_choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "beginner"
+          },
+          {
+            "id": "b",
+            "text": "intermediate"
+          },
+          {
+            "id": "c",
+            "text": "advanced"
+          }
+        ],
+        "correct_option_id": "a"
+      },
+      {
+        "prompt": "Questions 28 – 30\nChoose the correct letters **A – C**.\n\n29. The computer laboratory for James' introductory computer course is in...",
+        "question_type": "multiple_choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "Wimborne"
+          },
+          {
+            "id": "b",
+            "text": "Franklin"
+          },
+          {
+            "id": "c",
+            "text": "Court"
+          }
+        ],
+        "correct_option_id": "b"
+      },
+      {
+        "prompt": "Questions 28 – 30\nChoose the correct letters **A – C**.\n\n30. James will take his introductory computer course...",
+        "question_type": "multiple_choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "on Thursday at 2.00pm."
+          },
+          {
+            "id": "b",
+            "text": "on Tuesday at 4.30pm."
+          },
+          {
+            "id": "c",
+            "text": "on Tuesday at 5.00pm."
+          }
+        ],
+        "correct_option_id": "c"
+      },
+      {
+        "prompt": "SECTION 4 Questions 31 – 40\n\nQuestions 31 – 35\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nNo deaths since its launch in [[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "1964"
+      },
+      {
+        "prompt": "Questions 31 – 35\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nHolds world train record for [[blank]] of 261.8 kph.",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "fastest average speed"
+      },
+      {
+        "prompt": "Questions 31 – 35\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nAll bullet trains for 1 year were a total of [[blank]] late.",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "twelve seconds"
+          },
+          {
+            "id": "a2",
+            "text": "12 second"
+          }
+        ],
+        "correct_option_id": "12 seconds"
+      },
+      {
+        "prompt": "Questions 31 – 35\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nNozomi trains stop at the [[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "most important stations"
+      },
+      {
+        "prompt": "Questions 31 – 35\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nKodama trains stop at [[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "all stations"
+      },
+      {
+        "prompt": "Questions 36 – 40\nWrite **NO MORE THAN 3 WORDS** for each answer.\n\nFrench TGV locomotives pull the TGV trains from both ends using a [[blank]].",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "centralized power system"
+          }
+        ],
+        "correct_option_id": "centralised power system"
+      },
+      {
+        "prompt": "Questions 36 – 40\nWrite **NO MORE THAN 3 WORDS** for each answer.\n\nJapanese ground is unsuitable for the TGV type of train because it is [[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "flimsy"
+      },
+      {
+        "prompt": "Questions 36 – 40\nWrite **NO MORE THAN 3 WORDS** for each answer.\n\nAn extra advantage of the Japanese electric car system is that it can act as a [[blank]].",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "a brake"
+          }
+        ],
+        "correct_option_id": "brake"
+      },
+      {
+        "prompt": "Questions 36 – 40\nWrite **NO MORE THAN 3 WORDS** for each answer.\n\nElectricity is still produced by [[blank]].",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "magnetic induction"
+      },
+      {
+        "prompt": "Questions 36 – 40\nWrite **NO MORE THAN 3 WORDS** for each answer.\n\nAdvances in [[blank]].",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "semiconductor techonlogies"
+          },
+          {
+            "id": "a2",
+            "text": "semiconductor technology"
+          }
+        ],
+        "correct_option_id": "semiconductor technologies"
+      }
+    ]
+  }
+}

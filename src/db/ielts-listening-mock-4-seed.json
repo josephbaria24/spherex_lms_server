@@ -1,0 +1,533 @@
+{
+  "source": "WpProQuiz_export_1795662115.wpq (LISTENING MOCK TEST 4). Q6 options restored from the paper (2.00 / 2.30 / 3.30pm); export duplicated the correct stem.",
+  "quiz": {
+    "group_subject": "Listening",
+    "title": "IELTS Listening — Mock Test 4",
+    "description": "Full Academic Listening mock (Sections 1–4). Audio stays at the top — type or select your answers as you listen.",
+    "exam_type": "IELTS",
+    "category": "Listening - Mock Test",
+    "passing_score": 60,
+    "time_limit_seconds": 2400,
+    "audio_url": "/media/ielts/test-4-recording.mp3",
+    "questions": [
+      {
+        "prompt": "SECTION 1 Questions 1 – 10\n\nQuestions 1 – 5\nWrite **NO MORE THAN ONE WORD OR A NUMBER** for each answer.\n\nFull name: Mike [[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "Jacobs"
+      },
+      {
+        "prompt": "Questions 1 – 5\nWrite **NO MORE THAN ONE WORD OR A NUMBER** for each answer.\n\nChildren's first names — 1st [[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "Rod"
+      },
+      {
+        "prompt": "Questions 1 – 5\nWrite **NO MORE THAN ONE WORD OR A NUMBER** for each answer.\n\nAddress: 52 Dawson Road, [[blank]], Melbourne",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "Highfield"
+      },
+      {
+        "prompt": "Questions 1 – 5\nWrite **NO MORE THAN ONE WORD OR A NUMBER** for each answer.\n\nHealth card number\n\nNote: Answer without spaces.\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "NH 871812C"
+          },
+          {
+            "id": "a2",
+            "text": "NH871812 C"
+          }
+        ],
+        "correct_option_id": "NH871812C"
+      },
+      {
+        "prompt": "Questions 1 – 5\nWrite **NO MORE THAN ONE WORD OR A NUMBER** for each answer.\n\nPreferred doctor: Dr. [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "Kevin"
+          },
+          {
+            "id": "a2",
+            "text": "Dr. Kevin White"
+          },
+          {
+            "id": "a3",
+            "text": "Dr Kevin White"
+          },
+          {
+            "id": "a4",
+            "text": "Dr. Kevin"
+          }
+        ],
+        "correct_option_id": "Kevin White"
+      },
+      {
+        "prompt": "Questions 6 – 10\nCircle the correct letters **A – C**.\n\n6. When is Mike's wife's first appointment?",
+        "question_type": "multiple_choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "Friday 21st at 2.00pm."
+          },
+          {
+            "id": "b",
+            "text": "Friday 21st at 2.30pm."
+          },
+          {
+            "id": "c",
+            "text": "Friday 21st at 3.30pm."
+          }
+        ],
+        "correct_option_id": "a"
+      },
+      {
+        "prompt": "Questions 6 – 10\n7. What is the surgery's phone number?",
+        "question_type": "multiple_choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "7253 9819"
+          },
+          {
+            "id": "b",
+            "text": "7253 9829"
+          },
+          {
+            "id": "c",
+            "text": "7523 9829"
+          }
+        ],
+        "correct_option_id": "b"
+      },
+      {
+        "prompt": "Questions 6 – 10\n8. What is the name of the girl with whom Mike is speaking at the surgery?",
+        "question_type": "multiple_choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "Rachel"
+          },
+          {
+            "id": "b",
+            "text": "Elizabeth"
+          },
+          {
+            "id": "c",
+            "text": "Angela"
+          }
+        ],
+        "correct_option_id": "c"
+      },
+      {
+        "prompt": "Questions 6 – 10\n9. What's the night doctor's mobile number?",
+        "question_type": "multiple_choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "0506 759 3856"
+          },
+          {
+            "id": "b",
+            "text": "0506 759 3857"
+          },
+          {
+            "id": "c",
+            "text": "0506 758 3856"
+          }
+        ],
+        "correct_option_id": "a"
+      },
+      {
+        "prompt": "Questions 6 – 10\n10. Which of the following does the surgery NOT make a charge for?",
+        "question_type": "multiple_choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "Travel vaccinations"
+          },
+          {
+            "id": "b",
+            "text": "Consultations"
+          },
+          {
+            "id": "c",
+            "text": "Insurance reports"
+          }
+        ],
+        "correct_option_id": "b"
+      },
+      {
+        "prompt": "SECTION 2 Questions 11 – 20\n\nQuestions 11 – 16\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nJoining the library — you will need [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "£5 fee"
+          },
+          {
+            "id": "a2",
+            "text": "five pound fee"
+          },
+          {
+            "id": "a3",
+            "text": "a 5 pound fee"
+          },
+          {
+            "id": "a4",
+            "text": "5 pounds"
+          }
+        ],
+        "correct_option_id": "5 pound fee"
+      },
+      {
+        "prompt": "Questions 11 – 16\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nYou will need [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "a university card"
+          }
+        ],
+        "correct_option_id": "university card"
+      },
+      {
+        "prompt": "Questions 11 – 16\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nLibrary opening: 8am – 10pm [[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "daily"
+      },
+      {
+        "prompt": "Questions 11 – 16\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nReception: 9am – 5pm (– 6.30 on [[blank]])",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "fridays"
+          },
+          {
+            "id": "a2",
+            "text": "Fridays"
+          }
+        ],
+        "correct_option_id": "friday"
+      },
+      {
+        "prompt": "Questions 11 – 16\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nPostgraduates may borrow [[blank]] books",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "six"
+          }
+        ],
+        "correct_option_id": "6"
+      },
+      {
+        "prompt": "Questions 11 – 16\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nBorrowing for 2 weeks + [[blank]] renewals",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "one week"
+          },
+          {
+            "id": "a2",
+            "text": "a week"
+          }
+        ],
+        "correct_option_id": "1 week"
+      },
+      {
+        "prompt": "Questions 17 – 20\nLabel the library layout.\n\nGround floor — reception; [[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "computers"
+      },
+      {
+        "prompt": "Questions 17 – 20\n\nGround floor — bathrooms; [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "non lending section"
+          }
+        ],
+        "correct_option_id": "non-lending section"
+      },
+      {
+        "prompt": "Questions 17 – 20\n\nFirst floor — [[blank]] section",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "arts"
+      },
+      {
+        "prompt": "Questions 17 – 20\n\n(20) [[blank]] — Stack System",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "basement"
+      },
+      {
+        "prompt": "SECTION 3 Questions 21 – 30\n\nQuestions 21 – 24\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nWhen will Simon begin writing his essay?\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "tomorrow"
+      },
+      {
+        "prompt": "Questions 21 – 24\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nAccording to Simon, what kind of problems did Jaguar have in the 1970s and 80s?\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "reliability"
+      },
+      {
+        "prompt": "Questions 21 – 24\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nWhat is the word limit for the essay?\n\n[[blank]] words",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "4,000"
+          },
+          {
+            "id": "a2",
+            "text": "four thousand"
+          }
+        ],
+        "correct_option_id": "4000"
+      },
+      {
+        "prompt": "Questions 21 – 24\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nWhat is the preferable method for handing in the essay?\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "email attachment"
+          },
+          {
+            "id": "a2",
+            "text": "e mail attachment"
+          },
+          {
+            "id": "a3",
+            "text": "an e-mail attachment"
+          }
+        ],
+        "correct_option_id": "e-mail attachment"
+      },
+      {
+        "prompt": "Questions 25 – 27\nWrite **NO MORE THAN 3 WORDS** for each answer.\n\nJennifer wants to write about how [[blank]] are used by supermarkets.",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "market surveys"
+      },
+      {
+        "prompt": "Questions 25 – 27\nWrite **NO MORE THAN 3 WORDS** for each answer.\n\nJennifer found some publications in the library [[blank]] to help her analysis.",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "stack system"
+      },
+      {
+        "prompt": "Questions 25 – 27\nWrite **NO MORE THAN 3 WORDS** for each answer.\n\nThe tutor warned Jennifer about [[blank]] in her work.",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "using their conclusions"
+          }
+        ],
+        "correct_option_id": "plagiarism"
+      },
+      {
+        "prompt": "Questions 28 – 30\nWrite **NO MORE THAN THREE WORDS** for each answer.\n\nStudent Melanie needs an [[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "extension"
+      },
+      {
+        "prompt": "Questions 28 – 30\nWrite **NO MORE THAN THREE WORDS** for each answer.\n\nShe will get a [[blank]] from the doctor.",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "doctor's certificate"
+          },
+          {
+            "id": "a2",
+            "text": "doctors note"
+          },
+          {
+            "id": "a3",
+            "text": "doctors certificate"
+          },
+          {
+            "id": "a4",
+            "text": "doctor note"
+          },
+          {
+            "id": "a5",
+            "text": "doctor certificate"
+          }
+        ],
+        "correct_option_id": "doctor's note"
+      },
+      {
+        "prompt": "Questions 28 – 30\nWrite **NO MORE THAN THREE WORDS** for each answer.\n\nShe's going to write about [[blank]] in the UK",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "mortgage interest rates"
+      },
+      {
+        "prompt": "SECTION 4 Questions 31 – 40\n\nQuestions 31 – 33\nChoose the correct letters **A – C**.\n\n31. The Pacific is more prone to tsunami because...",
+        "question_type": "multiple_choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "it has many faults."
+          },
+          {
+            "id": "b",
+            "text": "its faults undergo subduction."
+          },
+          {
+            "id": "c",
+            "text": "its tectonic plates are bigger than elsewhere."
+          }
+        ],
+        "correct_option_id": "b"
+      },
+      {
+        "prompt": "Questions 31 – 33\n32. The biggest tsunami are usually created by...",
+        "question_type": "multiple_choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "undersea volcanic eruptions."
+          },
+          {
+            "id": "b",
+            "text": "undersea earthquakes."
+          },
+          {
+            "id": "c",
+            "text": "undersea landslides."
+          }
+        ],
+        "correct_option_id": "b"
+      },
+      {
+        "prompt": "Questions 31 – 33\n33. Tsunami are difficult to detect in deep water because of...",
+        "question_type": "multiple_choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "their wavelength."
+          },
+          {
+            "id": "b",
+            "text": "their high speed."
+          },
+          {
+            "id": "c",
+            "text": "their wave rate."
+          }
+        ],
+        "correct_option_id": "a"
+      },
+      {
+        "prompt": "Questions 34 and 35\nWrite **NO MORE THAN THREE WORDS** for each answer.\n\nNational Oceanic and Atmospheric Administration detection methods\n\n34. [[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "seismic detection system"
+      },
+      {
+        "prompt": "Questions 34 and 35\nWrite **NO MORE THAN THREE WORDS** for each answer.\n\n35. [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "buoy"
+          }
+        ],
+        "correct_option_id": "buoys"
+      },
+      {
+        "prompt": "Questions 36 – 40\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\n1992 tsunami cause\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "an offshore landslide"
+          }
+        ],
+        "correct_option_id": "offshore landslide"
+      },
+      {
+        "prompt": "Questions 36 – 40\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\n1992 underwater earthquake — wave height\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "zero feet"
+          },
+          {
+            "id": "a2",
+            "text": "0 feet"
+          },
+          {
+            "id": "a3",
+            "text": "0"
+          },
+          {
+            "id": "a4",
+            "text": "zero"
+          }
+        ],
+        "correct_option_id": "no wave"
+      },
+      {
+        "prompt": "Questions 36 – 40\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\n1998 tsunami cause\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "a submarine earthquake"
+          }
+        ],
+        "correct_option_id": "submarine earthquake"
+      },
+      {
+        "prompt": "Questions 36 – 40\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\n1896 deaths caused\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "26000"
+          },
+          {
+            "id": "a2",
+            "text": "26 000"
+          }
+        ],
+        "correct_option_id": "26,000"
+      },
+      {
+        "prompt": "Questions 36 – 40\nWrite **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\n8000 years ago — deaths caused\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "zero"
+          },
+          {
+            "id": "a2",
+            "text": "0"
+          }
+        ],
+        "correct_option_id": "none"
+      }
+    ]
+  }
+}

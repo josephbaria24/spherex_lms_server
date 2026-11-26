@@ -21,6 +21,7 @@ import {
   ensureTeachingFieldColumn,
   normalizeTeachingField,
 } from "../../lib/teaching-field.js";
+import { ensureCertificateHoldSupport } from "../../lib/certificates.js";
 
 interface UserListRow {
   id: string;
@@ -211,6 +212,7 @@ router.post(
         last_seen_at: null,
         is_online: false,
         active_course: null,
+        courses: [],
       },
     });
   }),
@@ -223,8 +225,10 @@ router.get(
   requireAdmin,
   asyncHandler(async (_req: Request, res: Response) => {
     await ensureTeachingFieldColumn();
+    await ensureCertificateHoldSupport();
     const presence = await getPresenceSupport();
-    const result = await query<UserListRow>(
+    const [result, courseRows] = await Promise.all([
+      query<UserListRow>(
       `SELECT
          u.id, u.email, u.full_name, u.name, u.role, u.status, u.teaching_field, u.created_at,
          ${presence.lastLogin ? "u.last_login_at" : "NULL::timestamptz AS last_login_at"},
@@ -240,7 +244,54 @@ router.get(
          GROUP BY user_id
        ) e ON e.user_id = u.id
        ORDER BY u.created_at DESC`,
-    );
+      ),
+      query<{
+        user_id: string;
+        course_id: string;
+        title: string;
+        progress_percent: number;
+        completed: boolean;
+        certificate_id: string | null;
+        certificate_status: string | null;
+      }>(
+        `SELECT e.user_id, e.course_id, c.title, e.progress_percent, e.completed,
+                cert.id AS certificate_id,
+                cert.status AS certificate_status
+           FROM enrollments e
+           JOIN courses c ON c.id = e.course_id
+           LEFT JOIN certificates cert
+             ON cert.user_id = e.user_id AND cert.course_id = e.course_id
+          ORDER BY c.title ASC`,
+      ),
+    ]);
+    const coursesByUser = new Map<
+      string,
+      {
+        course_id: string;
+        title: string;
+        progress_percent: number;
+        completed: boolean;
+        certificate_id: string | null;
+        certificate_status: "held" | "released" | null;
+      }[]
+    >();
+    for (const course of courseRows.rows) {
+      const list = coursesByUser.get(course.user_id) ?? [];
+      list.push({
+        course_id: course.course_id,
+        title: course.title,
+        progress_percent: Number(course.progress_percent) || 0,
+        completed: course.completed === true,
+        certificate_id: course.certificate_id,
+        certificate_status:
+          course.certificate_status === "held"
+            ? "held"
+            : course.certificate_status === "released"
+              ? "released"
+              : null,
+      });
+      coursesByUser.set(course.user_id, list);
+    }
     res.json({
       users: result.rows.map((r) => {
         const online = isUserOnline(r.last_seen_at);
@@ -266,6 +317,7 @@ router.get(
             online && r.active_course_id
               ? { id: r.active_course_id, title: r.active_course_title }
               : null,
+          courses: coursesByUser.get(r.id) ?? [],
         };
       }),
     });

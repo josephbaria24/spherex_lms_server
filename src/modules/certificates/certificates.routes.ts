@@ -15,6 +15,10 @@ import {
   initCertificatePhotoUploadsDirectory,
   issueCertificateIfNeeded,
   loadCertificatePdfData,
+  ensureCertificateHoldSupport,
+  getCertificateHoldFirst,
+  setCertificateHoldFirst,
+  setCertificateHeld,
 } from "../../lib/certificates.js";
 import { lookupCertificateBySerial } from "../../lib/ielts-certificate.js";
 import {
@@ -158,6 +162,102 @@ router.get(
   }),
 );
 
+const releaseModeSchema = z.object({
+  hold_first: z.boolean(),
+});
+
+// GET /certificates/admin/release-mode
+router.get(
+  "/admin/release-mode",
+  requireAuth,
+  requireAdmin,
+  asyncHandler(async (_req: Request, res: Response) => {
+    const holdFirst = await getCertificateHoldFirst();
+    res.json({ hold_first: holdFirst, mode: holdFirst ? "hold" : "auto" });
+  }),
+);
+
+// PATCH /certificates/admin/release-mode
+router.patch(
+  "/admin/release-mode",
+  requireAuth,
+  requireAdmin,
+  validate(releaseModeSchema),
+  asyncHandler(async (req: Request, res: Response) => {
+    const body = releaseModeSchema.parse(req.body);
+    const holdFirst = await setCertificateHoldFirst(body.hold_first);
+    res.json({ hold_first: holdFirst, mode: holdFirst ? "hold" : "auto" });
+  }),
+);
+
+// GET /certificates/admin/queue — LMS certificates with hold status
+router.get(
+  "/admin/queue",
+  requireAuth,
+  requireAdmin,
+  asyncHandler(async (_req: Request, res: Response) => {
+    await ensureCertificateHoldSupport();
+    const result = await query<{
+      id: string;
+      serial_number: string | null;
+      issued_at: Date;
+      status: string;
+      learner_name: string | null;
+      learner_email: string;
+      course_title: string | null;
+      user_id: string;
+      course_id: string | null;
+    }>(
+      `SELECT cert.id, cert.serial_number, cert.issued_at,
+              COALESCE(cert.status, 'released') AS status,
+              COALESCE(NULLIF(u.full_name, ''), NULLIF(u.name, ''), u.email) AS learner_name,
+              u.email AS learner_email,
+              c.title AS course_title,
+              cert.user_id, cert.course_id
+         FROM certificates cert
+         JOIN users u ON u.id = cert.user_id
+         LEFT JOIN courses c ON c.id = cert.course_id
+        ORDER BY (COALESCE(cert.status, 'released') = 'held') DESC, cert.issued_at DESC
+        LIMIT 200`,
+    );
+    res.json({
+      certificates: result.rows.map((row) => ({
+        ...row,
+        issued_at: row.issued_at.toISOString(),
+        status: row.status === "held" ? "held" : "released",
+      })),
+    });
+  }),
+);
+
+// POST /certificates/admin/:id/release
+router.post(
+  "/admin/:id/release",
+  requireAuth,
+  requireAdmin,
+  validate(idParam, "params"),
+  asyncHandler(async (req: Request, res: Response) => {
+    const { id } = idParam.parse(req.params);
+    const certificate = await setCertificateHeld(id, false);
+    if (!certificate) throw HttpError.notFound("Certificate not found");
+    res.json({ certificate });
+  }),
+);
+
+// POST /certificates/admin/:id/hold
+router.post(
+  "/admin/:id/hold",
+  requireAuth,
+  requireAdmin,
+  validate(idParam, "params"),
+  asyncHandler(async (req: Request, res: Response) => {
+    const { id } = idParam.parse(req.params);
+    const certificate = await setCertificateHeld(id, true);
+    if (!certificate) throw HttpError.notFound("Certificate not found");
+    res.json({ certificate });
+  }),
+);
+
 // GET /certificates/admin/registry — admin full registry (includes email)
 router.get(
   "/admin/registry",
@@ -261,8 +361,10 @@ router.get(
     if (targetUserId !== req.user!.sub && req.user!.role !== "admin") {
       throw HttpError.forbidden();
     }
+    await ensureCertificateHoldSupport();
     const result = await query(
-      `SELECT id, user_id, course_id, certificate_url, serial_number, issued_at
+      `SELECT id, user_id, course_id, certificate_url, serial_number, issued_at,
+              COALESCE(status, 'released') AS status
          FROM certificates
         WHERE user_id = $1
         ORDER BY issued_at DESC`,
@@ -406,14 +508,18 @@ router.get(
   validate(idParam, "params"),
   asyncHandler(async (req: Request, res: Response) => {
     const { id } = idParam.parse(req.params);
-    const owner = await query<{ user_id: string }>(
-      `SELECT user_id FROM certificates WHERE id = $1`,
+    await ensureCertificateHoldSupport();
+    const owner = await query<{ user_id: string; status: string | null }>(
+      `SELECT user_id, status FROM certificates WHERE id = $1`,
       [id],
     );
     const row = owner.rows[0];
     if (!row) throw HttpError.notFound("Certificate not found");
     if (row.user_id !== req.user!.sub && req.user!.role !== "admin") {
       throw HttpError.forbidden();
+    }
+    if (row.status === "held" && req.user!.role !== "admin") {
+      throw HttpError.forbidden("This certificate is on hold until an admin releases it.");
     }
 
     const data = await loadCertificatePdfData(id);

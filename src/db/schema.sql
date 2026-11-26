@@ -213,7 +213,20 @@ CREATE UNIQUE INDEX IF NOT EXISTS certificates_user_course_uidx
   ON certificates (user_id, course_id)
   WHERE course_id IS NOT NULL;
 
--- PetroCademia IELTS preparation certificate (not an official IELTS result)
+ALTER TABLE certificates
+  ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'released';
+
+CREATE TABLE IF NOT EXISTS certificate_release_settings (
+  id         SMALLINT PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+  hold_first BOOLEAN NOT NULL DEFAULT false,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+INSERT INTO certificate_release_settings (id, hold_first)
+VALUES (1, false)
+ON CONFLICT (id) DO NOTHING;
+
+-- PetroAcademy IELTS preparation certificate (not an official IELTS result)
 CREATE TABLE IF NOT EXISTS ielts_completion_certificates (
   id            UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id       UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,

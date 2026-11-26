@@ -485,7 +485,7 @@ router.post(
           "",
           body.message,
           "",
-          "— PetroCademia IELTS",
+          "— PetroAcademy IELTS",
           appUrl("/ielts"),
         ].join("\n"),
       });

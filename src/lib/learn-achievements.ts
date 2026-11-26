@@ -27,11 +27,13 @@ export async function getLearnAchievements(userId: string) {
       certificate_url: string | null;
       serial_number: string | null;
       issued_at: Date;
+      status: string;
       course_title: string | null;
       course_image: string | null;
       has_template: boolean;
     }>(
       `SELECT cert.id, cert.course_id, cert.certificate_url, cert.serial_number, cert.issued_at,
+              COALESCE(cert.status, 'released') AS status,
               c.title AS course_title, c.image AS course_image,
               EXISTS (
                 SELECT 1 FROM certificate_templates ct
@@ -98,6 +100,7 @@ export async function getLearnAchievements(userId: string) {
       has_template: row.has_template,
       certificate_url: row.certificate_url,
       serial_number: row.serial_number,
+      status: row.status === "held" ? "held" : "released",
       pdf_url: `/api/lms/certificates/${row.id}/pdf`,
       issued_at: row.issued_at.toISOString(),
     })),

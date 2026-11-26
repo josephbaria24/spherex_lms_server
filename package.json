@@ -23,7 +23,13 @@
     "db:seed:ielts-reading-mock-1": "tsx src/db/seed-ielts-reading-mock-1.ts",
     "db:seed:ielts-reading-mock-2": "tsx src/db/seed-ielts-reading-mock-2.ts",
     "db:seed:ielts-reading-mock-3": "tsx src/db/seed-ielts-reading-mock-3.ts",
+    "db:seed:ielts-reading-mock-4": "tsx src/db/seed-ielts-reading-mock-4.ts",
+    "db:seed:ielts-reading-mock-5": "tsx src/db/seed-ielts-reading-mock-5.ts",
     "db:seed:ielts-listening-mock-1": "tsx src/db/seed-ielts-listening-mock-1.ts",
+    "db:seed:ielts-listening-mock-2": "tsx src/db/seed-ielts-listening-mock-2.ts",
+    "db:seed:ielts-listening-mock-3": "tsx src/db/seed-ielts-listening-mock-3.ts",
+    "db:seed:ielts-listening-mock-4": "tsx src/db/seed-ielts-listening-mock-4.ts",
+    "db:seed:ielts-listening-mock-5": "tsx src/db/seed-ielts-listening-mock-5.ts",
     "db:seed:ielts-productive": "tsx src/db/seed-ielts-productive.ts",
     "db:seed:scorm": "tsx scripts/seed-scorm-course.ts"
   },

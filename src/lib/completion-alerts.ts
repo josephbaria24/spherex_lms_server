@@ -39,7 +39,7 @@ export async function notifyStaffCourseCompleted(
   const title = course.rows[0]?.title ?? "a course";
   const subject = `Course completed — ${learner.name}`;
   const text = [
-    `${learner.name} finished a course on PetroCademia.`,
+    `${learner.name} finished a course on PetroAcademy.`,
     ``,
     `Learner: ${learner.name}`,
     `Email: ${learner.email || "—"}`,
@@ -70,7 +70,7 @@ export async function notifyStaffIeltsCompleted(
   const learner = await loadLearner(userId);
   const subject = `IELTS preparation completed — ${learner.name}`;
   const text = [
-    `${learner.name} finished PetroCademia IELTS preparation.`,
+    `${learner.name} finished PetroAcademy IELTS preparation.`,
     ``,
     `Learner: ${learner.name}`,
     `Email: ${learner.email || "—"}`,
@@ -78,7 +78,7 @@ export async function notifyStaffIeltsCompleted(
     `Practice sets passed: ${passedSets}`,
     `Finished: ${new Date().toISOString()}`,
     ``,
-    `This is a PetroCademia preparation certificate, not an official IELTS result.`,
+    `This is a PetroAcademy preparation certificate, not an official IELTS result.`,
     `Open Admin → IELTS → Progress to review their scores.`,
   ].join("\n");
 

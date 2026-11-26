@@ -1,0 +1,372 @@
+{
+  "source": "WpProQuiz_export_1795059888.wpq (LISTENING MOCK TEST 2)",
+  "quiz": {
+    "group_subject": "Listening",
+    "title": "IELTS Listening — Mock Test 2",
+    "description": "Full Academic Listening mock (Sections 1–4). Audio stays at the top — type or select your answers as you listen.",
+    "exam_type": "IELTS",
+    "category": "Listening - Mock Test",
+    "passing_score": 60,
+    "time_limit_seconds": 2400,
+    "audio_url": "/media/ielts/test-2-recording.mp3",
+    "questions": [
+      {
+        "prompt": "SECTION 1 Questions 1 – 10\n\nQuestions 1 – 6\nCircle the correct letters **A – C**.\n\n1. Mr. Griffin has been to the Sunrise Hotel..",
+        "question_type": "multiple_choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "once previously"
+          },
+          {
+            "id": "b",
+            "text": "twice previously"
+          },
+          {
+            "id": "c",
+            "text": "three times previously"
+          }
+        ],
+        "correct_option_id": "b"
+      },
+      {
+        "prompt": "2. Mr. Griffin is from...",
+        "question_type": "multiple_choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "Melbourne"
+          },
+          {
+            "id": "b",
+            "text": "Sydney"
+          },
+          {
+            "id": "c",
+            "text": "Perth"
+          }
+        ],
+        "correct_option_id": "b"
+      },
+      {
+        "prompt": "3. Mr. Griffin's passport number is...",
+        "question_type": "multiple_choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "87647489"
+          },
+          {
+            "id": "b",
+            "text": "87637289"
+          },
+          {
+            "id": "c",
+            "text": "87637489"
+          }
+        ],
+        "correct_option_id": "c"
+      },
+      {
+        "prompt": "4. Mr. Griffin wants to book...",
+        "question_type": "multiple_choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "a single room for 2 nights."
+          },
+          {
+            "id": "b",
+            "text": "a double room for 2 nights."
+          },
+          {
+            "id": "c",
+            "text": "a single room for 1 night."
+          }
+        ],
+        "correct_option_id": "a"
+      },
+      {
+        "prompt": "5. Mr. Griffin will arrive at the Sunrise Hotel at...",
+        "question_type": "multiple_choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "9.15 pm"
+          },
+          {
+            "id": "b",
+            "text": "10.00 pm"
+          },
+          {
+            "id": "c",
+            "text": "9.35 pm"
+          }
+        ],
+        "correct_option_id": "b"
+      },
+      {
+        "prompt": "6. When he gets to the Sunrise Hotel, the food Mr. Griffin will find in his room will be...",
+        "question_type": "multiple_choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "a cheese sandwich with fries"
+          },
+          {
+            "id": "b",
+            "text": "a cheese sandwich"
+          },
+          {
+            "id": "c",
+            "text": "a burger"
+          }
+        ],
+        "correct_option_id": "b"
+      },
+      {
+        "prompt": "Write **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nWhat number room will Mr. Griffin be in at the Sunrise Hotel?\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "34"
+      },
+      {
+        "prompt": "Write **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nHow much will Mr. Griffin pay per night at the Sunrise Hotel?\n\n$[[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "100"
+      },
+      {
+        "prompt": "Write **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nWho will take Mr. Griffin's food to his room?\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "room service"
+      },
+      {
+        "prompt": "Write **NO MORE THAN THREE WORDS OR A NUMBER** for each answer.\n\nHow much will Mr. Griffin pay for his food?\n\n$[[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "9"
+      },
+      {
+        "prompt": "SECTION 2 Questions 11 – 20\n\nQuestions 11 – 15\nComplete the descriptions below.\n\nMan 1 — Height\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "6 foot"
+      },
+      {
+        "prompt": "Questions 11 – 15\nComplete the descriptions below.\n\nMan 1 — Clothing (third item)\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "black leather jacket"
+      },
+      {
+        "prompt": "Questions 11 – 15\nComplete the descriptions below.\n\nMan 2 — Build\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "fat"
+      },
+      {
+        "prompt": "Questions 11 – 15\nComplete the descriptions below.\n\nMan 2 — Face\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "clean shaven"
+      },
+      {
+        "prompt": "Questions 11 – 15\nComplete the descriptions below.\n\nMan 2 — Age\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "early 20s"
+      },
+      {
+        "prompt": "Questions 16 – 20\nWrite **NO MORE THAN 3 WORDS** for each answer.\n\nCompTec blamed the job losses on reduced sales and [[blank]].",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "increased competition"
+      },
+      {
+        "prompt": "Questions 16 – 20\nWrite **NO MORE THAN 3 WORDS** for each answer.\n\nThe airport route expansion will result in a [[blank]] of new jobs.",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "significant number"
+      },
+      {
+        "prompt": "Questions 16 – 20\nWrite **NO MORE THAN 3 WORDS** for each answer.\n\nThe Oakley Woods development project was opposed by local residents and local [[blank]].",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "environment groups"
+      },
+      {
+        "prompt": "Questions 16 – 20\nWrite **NO MORE THAN 3 WORDS** for each answer.\n\nGeorge Finchly, the Westley [[blank]], gave the news to the media.",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "mayor"
+      },
+      {
+        "prompt": "Questions 16 – 20\nWrite **NO MORE THAN 3 WORDS** for each answer.\n\nEast Moors CC will play their final on Sunday [[blank]]th August.",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "30"
+      },
+      {
+        "prompt": "SECTION 3 Questions 21 – 30\n\nQuestions 21 – 26\nWrite **NO MORE THAN THREE WORDS** for each answer.\n\nAdmission tutor's notes — Subject to study\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "civil engineering"
+      },
+      {
+        "prompt": "Questions 21 – 26\nWrite **NO MORE THAN THREE WORDS** for each answer.\n\nAt school, good at mathematics and [[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "physics"
+      },
+      {
+        "prompt": "Questions 21 – 26\nWrite **NO MORE THAN THREE WORDS** for each answer.\n\nJobs during Gap Year (first job)\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "furniture delivery"
+          }
+        ],
+        "correct_option_id": "delivered furniture"
+      },
+      {
+        "prompt": "Questions 21 – 26\nWrite **NO MORE THAN THREE WORDS** for each answer.\n\nJobs during Gap Year (third job)\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "hotel work"
+      },
+      {
+        "prompt": "Questions 21 – 26\nWrite **NO MORE THAN THREE WORDS** for each answer.\n\nDepartment has [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "a very good reputation"
+          }
+        ],
+        "correct_option_id": "good reputation"
+      },
+      {
+        "prompt": "Questions 21 – 26\nWrite **NO MORE THAN THREE WORDS** for each answer.\n\nNear Snowdonia for [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "mountaineering"
+          }
+        ],
+        "correct_option_id": "hiking"
+      },
+      {
+        "prompt": "Questions 27 – 30\nWrite **NO MORE THAN THREE WORDS** for each answer.\n\nType of Course: [[blank]] (3rd year in industry)",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "sandwich"
+      },
+      {
+        "prompt": "Questions 27 – 30\nWrite **NO MORE THAN THREE WORDS** for each answer.\n\nYear 2 assessment: [[blank]] exams",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "5"
+      },
+      {
+        "prompt": "Questions 27 – 30\nWrite **NO MORE THAN THREE WORDS** for each answer.\n\nDissertation of [[blank]] words minimum",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "15,000"
+      },
+      {
+        "prompt": "Questions 27 – 30\nWrite **NO MORE THAN THREE WORDS** for each answer.\n\n8 final exams during [[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "june"
+      },
+      {
+        "prompt": "SECTION 4 Questions 31 – 40\n\nQuestions 31 – 33\nWrite **NO MORE THAN 3 WORDS** for each answer.\n\nThe lecture will be useful for any students who are writing [[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "dissertations and theses"
+      },
+      {
+        "prompt": "Questions 31 – 33\nWrite **NO MORE THAN 3 WORDS** for each answer.\n\nModernized countries are described by the speaker as now being [[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "information societies"
+      },
+      {
+        "prompt": "Questions 31 – 33\nWrite **NO MORE THAN 3 WORDS** for each answer.\n\nThe size of a sample depends on the [[blank]] required.",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "statistical quality"
+      },
+      {
+        "prompt": "Questions 34 – 40\nWrite **NO MORE THAN THREE WORDS** for each answer.\n\nMail surveys — Advantages: [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "cheap"
+          }
+        ],
+        "correct_option_id": "low in cost"
+      },
+      {
+        "prompt": "Questions 34 – 40\nWrite **NO MORE THAN THREE WORDS** for each answer.\n\nTelephone surveys — Disadvantages: [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "the cost"
+          },
+          {
+            "id": "a2",
+            "text": "cost"
+          }
+        ],
+        "correct_option_id": "expensive"
+      },
+      {
+        "prompt": "Questions 34 – 40\nWrite **NO MORE THAN THREE WORDS** for each answer.\n\nIn-person surveys — Can mean lots of [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "travelling around"
+          }
+        ],
+        "correct_option_id": "travelling"
+      },
+      {
+        "prompt": "Questions 34 – 40\nWrite **NO MORE THAN THREE WORDS** for each answer.\n\nStreet interview — Advantages: [[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "easy"
+      },
+      {
+        "prompt": "Questions 34 – 40\nWrite **NO MORE THAN THREE WORDS** for each answer.\n\nQuestions can be open-ended or [[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "closed"
+      },
+      {
+        "prompt": "Questions 34 – 40\nWrite **NO MORE THAN THREE WORDS** for each answer.\n\nSurvey can be [[blank]] — interviewees questioned on 2 or more occasions",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "panel design"
+      },
+      {
+        "prompt": "Questions 34 – 40\nWrite **NO MORE THAN THREE WORDS** for each answer.\n\nResults should be in [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "completely anonymous summaries"
+          }
+        ],
+        "correct_option_id": "anonymous summaries"
+      }
+    ]
+  }
+}

@@ -183,6 +183,146 @@ export type IssuedCertificate = {
   created: boolean;
 };
 
+let certificateHoldReady = false;
+
+/**
+ * Production deploys apply this with postgres (see migration 1753830000000).
+ * The API role often cannot ALTER, so only run DDL when the objects are missing.
+ */
+export async function ensureCertificateHoldSupport(): Promise<void> {
+  if (certificateHoldReady) return;
+  const existing = await query<{ ready: boolean }>(
+    `SELECT (
+       EXISTS (
+         SELECT 1 FROM information_schema.columns
+          WHERE table_schema = 'public'
+            AND table_name = 'certificates'
+            AND column_name = 'status'
+       )
+       AND EXISTS (
+         SELECT 1 FROM information_schema.tables
+          WHERE table_schema = 'public'
+            AND table_name = 'certificate_release_settings'
+       )
+     ) AS ready`,
+  );
+  if (!existing.rows[0]?.ready) {
+    await query(
+      `ALTER TABLE certificates ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'released'`,
+    );
+    await query(`
+      CREATE TABLE IF NOT EXISTS certificate_release_settings (
+        id SMALLINT PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+        hold_first BOOLEAN NOT NULL DEFAULT false,
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+      )
+    `);
+  }
+  await query(
+    `INSERT INTO certificate_release_settings (id, hold_first)
+     VALUES (1, false)
+     ON CONFLICT (id) DO NOTHING`,
+  );
+  certificateHoldReady = true;
+}
+
+/** When true, new course certificates stay hidden until an admin releases them. */
+export async function getCertificateHoldFirst(): Promise<boolean> {
+  await ensureCertificateHoldSupport();
+  const result = await query<{ hold_first: boolean }>(
+    `SELECT hold_first FROM certificate_release_settings WHERE id = 1`,
+  );
+  return result.rows[0]?.hold_first === true;
+}
+
+export async function setCertificateHoldFirst(holdFirst: boolean): Promise<boolean> {
+  await ensureCertificateHoldSupport();
+  const result = await query<{ hold_first: boolean }>(
+    `UPDATE certificate_release_settings
+        SET hold_first = $1, updated_at = now()
+      WHERE id = 1
+      RETURNING hold_first`,
+    [holdFirst],
+  );
+  return result.rows[0]?.hold_first === true;
+}
+
+async function publishCertificate(id: string): Promise<void> {
+  const details = await query<{
+    user_id: string;
+    course_id: string | null;
+    serial_number: string | null;
+    issued_at: Date;
+    course_title: string | null;
+    full_name: string | null;
+    name: string | null;
+    email: string;
+  }>(
+    `SELECT cert.user_id, cert.course_id, cert.serial_number, cert.issued_at,
+            c.title AS course_title, u.full_name, u.name, u.email
+       FROM certificates cert
+       JOIN users u ON u.id = cert.user_id
+       LEFT JOIN courses c ON c.id = cert.course_id
+      WHERE cert.id = $1`,
+    [id],
+  );
+  const row = details.rows[0];
+  if (!row?.serial_number) return;
+  const title = row.course_title ?? "a course";
+  await createNotification({
+    userId: row.user_id,
+    type: "certificate.issued",
+    title: "Certificate released",
+    body: `Your certificate for "${title}" is ready. Serial ${row.serial_number}.`,
+    link: "/achievements",
+    referenceId: id,
+  }).catch(() => {});
+  try {
+    const { upsertRegistryEntry } = await import("./certificate-registry.js");
+    await upsertRegistryEntry({
+      serial_number: row.serial_number,
+      course_title: title,
+      learner_name: row.full_name?.trim() || row.name?.trim() || row.email || "Learner",
+      learner_email: row.email,
+      issued_at: row.issued_at,
+      source: "lms",
+      course_id: row.course_id,
+      user_id: row.user_id,
+      lms_certificate_id: id,
+    });
+  } catch (err) {
+    console.error("[certificates] registry sync failed:", err);
+  }
+}
+
+async function unpublishCertificate(id: string): Promise<void> {
+  try {
+    const { ensureCertificateRegistryTables } = await import("./certificate-registry.js");
+    await ensureCertificateRegistryTables();
+    await query(`DELETE FROM certificate_registry WHERE lms_certificate_id = $1`, [id]);
+  } catch (err) {
+    console.error("[certificates] registry hold failed:", err);
+  }
+}
+
+/** Hold or release one course certificate. Released certificates become downloadable. */
+export async function setCertificateHeld(
+  id: string,
+  held: boolean,
+): Promise<{ id: string; status: "held" | "released" } | null> {
+  await ensureCertificateHoldSupport();
+  const status = held ? "held" : "released";
+  const result = await query<{ id: string; status: "held" | "released" }>(
+    `UPDATE certificates SET status = $2 WHERE id = $1 RETURNING id, status`,
+    [id, status],
+  );
+  const row = result.rows[0];
+  if (!row) return null;
+  if (held) await unpublishCertificate(id);
+  else await publishCertificate(id);
+  return row;
+}
+
 /**
  * Issue a certificate when a course is completed (idempotent per user+course).
  */
@@ -190,6 +330,8 @@ export async function issueCertificateIfNeeded(
   userId: string,
   courseId: string,
 ): Promise<IssuedCertificate | null> {
+  await ensureCertificateHoldSupport();
+  const holdFirst = await getCertificateHoldFirst();
   const existing = await query<IssuedCertificate>(
     `SELECT id, user_id, course_id, serial_number, certificate_url, issued_at
        FROM certificates
@@ -217,11 +359,11 @@ export async function issueCertificateIfNeeded(
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const result = await query<IssuedCertificate>(
-        `INSERT INTO certificates (user_id, course_id, serial_number, certificate_url)
-         VALUES ($1, $2, $3, $4)
+        `INSERT INTO certificates (user_id, course_id, serial_number, certificate_url, status)
+         VALUES ($1, $2, $3, $4, $5)
          ON CONFLICT (user_id, course_id) WHERE course_id IS NOT NULL DO NOTHING
          RETURNING id, user_id, course_id, serial_number, certificate_url, issued_at`,
-        [userId, courseId, serial, null],
+        [userId, courseId, serial, null, holdFirst ? "held" : "released"],
       );
       if (result.rows[0]) {
         inserted = { ...result.rows[0], created: true };
@@ -249,6 +391,18 @@ export async function issueCertificateIfNeeded(
     inserted.id,
   ]);
   inserted.certificate_url = pdfPath;
+
+  if (holdFirst) {
+    await createNotification({
+      userId,
+      type: "certificate.held",
+      title: "Certificate on hold",
+      body: `You completed "${courseTitle}". Serial ${inserted.serial_number} is on hold until an admin releases it.`,
+      link: "/achievements",
+      referenceId: inserted.id,
+    }).catch(() => {});
+    return inserted;
+  }
 
   await createNotification({
     userId,
@@ -510,7 +664,7 @@ function buildDefaultCertificatePdf(data: CertPdfData): Promise<Buffer> {
       .fillColor("#1a1f2e")
       .fontSize(14)
       .font("Helvetica")
-      .text("PETROCADEMIA", 60, 64, { align: "center", width: pageWidth - 120 });
+      .text("PETROACADEMY", 60, 64, { align: "center", width: pageWidth - 120 });
 
     doc
       .fillColor("#e85d4a")

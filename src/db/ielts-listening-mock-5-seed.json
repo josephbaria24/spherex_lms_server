@@ -1,0 +1,512 @@
+{
+  "source": "WpProQuiz_export_1795662452.wpq (LISTENING MOCK TEST 5)",
+  "quiz": {
+    "group_subject": "Listening",
+    "title": "IELTS Listening — Mock Test 5",
+    "description": "Full Academic Listening mock (Sections 1–4). Audio stays at the top — type or select your answers as you listen.",
+    "exam_type": "IELTS",
+    "category": "Listening - Mock Test",
+    "passing_score": 60,
+    "time_limit_seconds": 2400,
+    "audio_url": "/media/ielts/test-5-recording.mp3",
+    "questions": [
+      {
+        "prompt": "SECTION 1\nWrite **NO MORE THAN THREE WORDS OR SOME NUMBERS** for each answer.\n\nName: Nathalie [[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "Jameson"
+      },
+      {
+        "prompt": "Write **NO MORE THAN THREE WORDS OR SOME NUMBERS** for each answer.\n\nAddress: 45 [[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "Forest Avenue"
+      },
+      {
+        "prompt": "Write **NO MORE THAN THREE WORDS OR SOME NUMBERS** for each answer.\n\nPostcode\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "8490"
+      },
+      {
+        "prompt": "Write **NO MORE THAN THREE WORDS OR SOME NUMBERS** for each answer.\n\nTel number\n\nNote: Answer without spaces.\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "6249 7152"
+          }
+        ],
+        "correct_option_id": "62497152"
+      },
+      {
+        "prompt": "Write **NO MORE THAN THREE WORDS OR SOME NUMBERS** for each answer.\n\nZones required\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "1 - 5"
+          },
+          {
+            "id": "a2",
+            "text": "1 to 5"
+          },
+          {
+            "id": "a3",
+            "text": "1–5"
+          }
+        ],
+        "correct_option_id": "1-5"
+      },
+      {
+        "prompt": "Write **NO MORE THAN THREE WORDS OR SOME NUMBERS** for each answer.\n\nMacDonald Nature Park — return journey leaves\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "4.30pm"
+          },
+          {
+            "id": "a2",
+            "text": "4:30 pm"
+          },
+          {
+            "id": "a3",
+            "text": "4.30 pm"
+          },
+          {
+            "id": "a4",
+            "text": "16:30"
+          }
+        ],
+        "correct_option_id": "4:30pm"
+      },
+      {
+        "prompt": "Write **NO MORE THAN THREE WORDS OR SOME NUMBERS** for each answer.\n\nPearl Bay — length of journey\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "one hour"
+          },
+          {
+            "id": "a2",
+            "text": "an hour"
+          }
+        ],
+        "correct_option_id": "1 hour"
+      },
+      {
+        "prompt": "Write **NO MORE THAN THREE WORDS OR SOME NUMBERS** for each answer.\n\nWalk along [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "cliffs"
+          }
+        ],
+        "correct_option_id": "the cliffs"
+      },
+      {
+        "prompt": "Write **NO MORE THAN THREE WORDS OR SOME NUMBERS** for each answer.\n\nHuron Gold Mine — return journey leaves\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "1.30pm"
+          },
+          {
+            "id": "a2",
+            "text": "1:30 pm"
+          },
+          {
+            "id": "a3",
+            "text": "1.30 pm"
+          },
+          {
+            "id": "a4",
+            "text": "13:30"
+          }
+        ],
+        "correct_option_id": "1:30pm"
+      },
+      {
+        "prompt": "Write **NO MORE THAN THREE WORDS OR SOME NUMBERS** for each answer.\n\nBring\n\n[[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "sweater"
+          }
+        ],
+        "correct_option_id": "a sweater"
+      },
+      {
+        "prompt": "SECTION 2\nWrite **NO MORE THAN 3 WORDS OR A NUMBER** for each answer.\n\nThe highest point of the bridge is 134m above [[blank]].",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "mean sea level"
+      },
+      {
+        "prompt": "Write **NO MORE THAN 3 WORDS OR A NUMBER** for each answer.\n\nThe two pairs of pylons are made of [[blank]].",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "concrete and granite"
+      },
+      {
+        "prompt": "Write **NO MORE THAN 3 WORDS OR A NUMBER** for each answer.\n\n[[blank]]% of the steel for making the bridge came from the UK.",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "79"
+          },
+          {
+            "id": "a2",
+            "text": "about 79%"
+          }
+        ],
+        "correct_option_id": "about 79"
+      },
+      {
+        "prompt": "Write **NO MORE THAN 3 WORDS OR A NUMBER** for each answer.\n\n800 families from [[blank]] homes were moved without compensation.",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "438"
+      },
+      {
+        "prompt": "Write **NO MORE THAN 3 WORDS OR A NUMBER** for each answer.\n\nPeople [[blank]] was the main cause of death of workers.",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "falling"
+      },
+      {
+        "prompt": "Write **NO MORE THAN 3 WORDS OR A NUMBER** for each answer.\n\nThree [[blank]] were made to mark the opening of the bridge.",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "stamps"
+          }
+        ],
+        "correct_option_id": "postage stamps"
+      },
+      {
+        "prompt": "Questions 17–20. Which FOUR facts are NOT true? 17. [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "F"
+          },
+          {
+            "id": "a2",
+            "text": "G"
+          },
+          {
+            "id": "a3",
+            "text": "J"
+          }
+        ],
+        "correct_option_id": "D"
+      },
+      {
+        "prompt": "Questions 17–20. 18. [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "D"
+          },
+          {
+            "id": "a2",
+            "text": "G"
+          },
+          {
+            "id": "a3",
+            "text": "J"
+          }
+        ],
+        "correct_option_id": "F"
+      },
+      {
+        "prompt": "Questions 17–20. 19. [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "D"
+          },
+          {
+            "id": "a2",
+            "text": "F"
+          },
+          {
+            "id": "a3",
+            "text": "J"
+          }
+        ],
+        "correct_option_id": "G"
+      },
+      {
+        "prompt": "Questions 17–20. 20. [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "D"
+          },
+          {
+            "id": "a2",
+            "text": "F"
+          },
+          {
+            "id": "a3",
+            "text": "G"
+          }
+        ],
+        "correct_option_id": "J"
+      },
+      {
+        "prompt": "SECTION 3\nWrite **NO MORE THAN 3 WORDS** for each answer.\n\nWhile waiting for Phil, Mel and Laura were [[blank]].",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "talking"
+          }
+        ],
+        "correct_option_id": "chatting"
+      },
+      {
+        "prompt": "Write **NO MORE THAN 3 WORDS** for each answer.\n\nA telephone survey was rejected because it would be [[blank]].",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "too expensive"
+      },
+      {
+        "prompt": "Write **NO MORE THAN 3 WORDS** for each answer.\n\nA mail survey was rejected because it would [[blank]].",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "take too long"
+      },
+      {
+        "prompt": "Write **NO MORE THAN 3 WORDS** for each answer.\n\nThe best number of people to survey would be [[blank]].",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "1,000"
+          }
+        ],
+        "correct_option_id": "1000"
+      },
+      {
+        "prompt": "Write **NO MORE THAN 3 WORDS** for each answer.\n\nIf their survey only included 100 people, it would not be [[blank]].",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "statistically significant"
+      },
+      {
+        "prompt": "Write **NO MORE THAN 3 WORDS** for each answer.\n\nThe number of people that Laura, Phil and Mel agree to survey was [[blank]].",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "500"
+      },
+      {
+        "prompt": "Write **NO MORE THAN 3 WORDS** for each answer.\n\nThe number of questions in the survey was agreed to be [[blank]].",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "five"
+          }
+        ],
+        "correct_option_id": "5"
+      },
+      {
+        "prompt": "Questions 28–30. Circle THREE letters A–G. 28. [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "D"
+          },
+          {
+            "id": "a2",
+            "text": "E"
+          }
+        ],
+        "correct_option_id": "A"
+      },
+      {
+        "prompt": "Questions 28–30. 29. [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "A"
+          },
+          {
+            "id": "a2",
+            "text": "E"
+          }
+        ],
+        "correct_option_id": "D"
+      },
+      {
+        "prompt": "Questions 28–30. 30. [[blank]]",
+        "question_type": "fill_blank",
+        "options": [
+          {
+            "id": "a1",
+            "text": "A"
+          },
+          {
+            "id": "a2",
+            "text": "D"
+          }
+        ],
+        "correct_option_id": "E"
+      },
+      {
+        "prompt": "Dr. J.L. B. Smith (31) [[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "E"
+      },
+      {
+        "prompt": "Marjorie Courtney-Latimer (32) [[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "A"
+      },
+      {
+        "prompt": "Dr. Mark Erdmann (33) [[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "D"
+      },
+      {
+        "prompt": "Captain Goosen (34) [[blank]]",
+        "question_type": "fill_blank",
+        "options": [],
+        "correct_option_id": "B"
+      },
+      {
+        "prompt": "35. The coelacanth was...",
+        "question_type": "multiple_choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "well known to Indonesian fishermen."
+          },
+          {
+            "id": "b",
+            "text": "unknown to Indonesian fishermen."
+          },
+          {
+            "id": "c",
+            "text": "a first in the market."
+          }
+        ],
+        "correct_option_id": "a"
+      },
+      {
+        "prompt": "36. The only difference between the Comoros coelacanth and the Sulawesi coelacanth is...",
+        "question_type": "multiple_choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "their intercranial joint."
+          },
+          {
+            "id": "b",
+            "text": "their paired fins."
+          },
+          {
+            "id": "c",
+            "text": "their colour."
+          }
+        ],
+        "correct_option_id": "c"
+      },
+      {
+        "prompt": "37. Coelacanths seemed to have their greatest population...",
+        "question_type": "multiple_choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "360 million years ago."
+          },
+          {
+            "id": "b",
+            "text": "240 million years ago."
+          },
+          {
+            "id": "c",
+            "text": "80 million years ago."
+          }
+        ],
+        "correct_option_id": "b"
+      },
+      {
+        "prompt": "38. Modern coelacanths probably left no fossilized remains over the past 80 million years because...",
+        "question_type": "multiple_choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "of too much clay sediment."
+          },
+          {
+            "id": "b",
+            "text": "conditions where they lived were not favourable for fossilisation."
+          },
+          {
+            "id": "c",
+            "text": "volcanoes are needed for fossilisation."
+          }
+        ],
+        "correct_option_id": "b"
+      },
+      {
+        "prompt": "39. Scientists had a better understanding of the coelacanth after 1991 because...",
+        "question_type": "multiple_choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "the French government had previously limited study on the Comoros coelacanth."
+          },
+          {
+            "id": "b",
+            "text": "the Comoros were far away and difficult to reach."
+          },
+          {
+            "id": "c",
+            "text": "the Comoros opened an airport."
+          }
+        ],
+        "correct_option_id": "a"
+      },
+      {
+        "prompt": "40. On the 1991 expedition, scientist studied the coelacanth...",
+        "question_type": "multiple_choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "only from fishermen's specimens."
+          },
+          {
+            "id": "b",
+            "text": "through the windows of their submarine."
+          },
+          {
+            "id": "c",
+            "text": "from diving down."
+          }
+        ],
+        "correct_option_id": "b"
+      }
+    ]
+  }
+}

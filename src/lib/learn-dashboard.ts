@@ -1,4 +1,5 @@
 import { query } from "../config/db.js";
+import { ensureCertificateHoldSupport } from "./certificates.js";
 
 type ActivityRow = { occurred_at: Date };
 
@@ -50,6 +51,7 @@ function inRange(date: Date, range: "1D" | "1W" | "1M" | "1Y", now = new Date())
 }
 
 export async function getLearnDashboard(userId: string) {
+  await ensureCertificateHoldSupport();
   const [
     enrollmentsRes,
     certificatesRes,
@@ -89,7 +91,8 @@ export async function getLearnDashboard(userId: string) {
       [userId],
     ),
     query<{ count: string }>(
-      `SELECT COUNT(*)::text AS count FROM certificates WHERE user_id = $1`,
+      `SELECT COUNT(*)::text AS count FROM certificates
+        WHERE user_id = $1 AND COALESCE(status, 'released') = 'released'`,
       [userId],
     ),
     query<ActivityRow>(
