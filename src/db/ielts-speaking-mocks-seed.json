@@ -1,0 +1,160 @@
+{
+  "source": "Original Academic speaking practice",
+  "quizzes": [
+    {
+      "group_subject": "Speaking",
+      "title": "IELTS Speaking — Mock Test 1",
+      "description": "Academic Speaking mock. 15 minutes. Parts 1, 2, and 3. Each recording must be at least 60 seconds. Length is checked; this is not an examiner band.",
+      "exam_type": "IELTS",
+      "category": "Speaking - Mock Test",
+      "passing_score": 100,
+      "time_limit_seconds": 900,
+      "passage_html": null,
+      "audio_url": null,
+      "questions": [
+        {
+          "prompt": "Part 1. Answer the questions about where you live. Record at least 60 seconds.",
+          "question_type": "audio_response",
+          "options": [],
+          "correct_option_id": "60"
+        },
+        {
+          "prompt": "Part 2. Describe a public place in your town where you like to spend time. Record at least 60 seconds.",
+          "question_type": "audio_response",
+          "options": [],
+          "correct_option_id": "60"
+        },
+        {
+          "prompt": "Part 3. Discuss public places, how town centres have changed, and park entrance fees. Record at least 60 seconds.",
+          "question_type": "audio_response",
+          "options": [],
+          "correct_option_id": "60"
+        }
+      ]
+    },
+    {
+      "group_subject": "Speaking",
+      "title": "IELTS Speaking — Mock Test 2",
+      "description": "Academic Speaking mock. 15 minutes. Parts 1, 2, and 3. Each recording must be at least 60 seconds. Length is checked; this is not an examiner band.",
+      "exam_type": "IELTS",
+      "category": "Speaking - Mock Test",
+      "passing_score": 100,
+      "time_limit_seconds": 900,
+      "passage_html": null,
+      "audio_url": null,
+      "questions": [
+        {
+          "prompt": "Part 1. Answer the questions about food. Record at least 60 seconds.",
+          "question_type": "audio_response",
+          "options": [],
+          "correct_option_id": "60"
+        },
+        {
+          "prompt": "Part 2. Describe a meal you prepared for other people. Record at least 60 seconds.",
+          "question_type": "audio_response",
+          "options": [],
+          "correct_option_id": "60"
+        },
+        {
+          "prompt": "Part 3. Discuss cooking, food waste, and teaching children to cook. Record at least 60 seconds.",
+          "question_type": "audio_response",
+          "options": [],
+          "correct_option_id": "60"
+        }
+      ]
+    },
+    {
+      "group_subject": "Speaking",
+      "title": "IELTS Speaking — Mock Test 3",
+      "description": "Academic Speaking mock. 15 minutes. Parts 1, 2, and 3. Each recording must be at least 60 seconds. Length is checked; this is not an examiner band.",
+      "exam_type": "IELTS",
+      "category": "Speaking - Mock Test",
+      "passing_score": 100,
+      "time_limit_seconds": 900,
+      "passage_html": null,
+      "audio_url": null,
+      "questions": [
+        {
+          "prompt": "Part 1. Answer the questions about studying. Record at least 60 seconds.",
+          "question_type": "audio_response",
+          "options": [],
+          "correct_option_id": "60"
+        },
+        {
+          "prompt": "Part 2. Describe a class or course that you found useful. Record at least 60 seconds.",
+          "question_type": "audio_response",
+          "options": [],
+          "correct_option_id": "60"
+        },
+        {
+          "prompt": "Part 3. Discuss teachers, exams, and returning to study as an adult. Record at least 60 seconds.",
+          "question_type": "audio_response",
+          "options": [],
+          "correct_option_id": "60"
+        }
+      ]
+    },
+    {
+      "group_subject": "Speaking",
+      "title": "IELTS Speaking — Mock Test 4",
+      "description": "Academic Speaking mock. 15 minutes. Parts 1, 2, and 3. Each recording must be at least 60 seconds. Length is checked; this is not an examiner band.",
+      "exam_type": "IELTS",
+      "category": "Speaking - Mock Test",
+      "passing_score": 100,
+      "time_limit_seconds": 900,
+      "passage_html": null,
+      "audio_url": null,
+      "questions": [
+        {
+          "prompt": "Part 1. Answer the questions about work. Record at least 60 seconds.",
+          "question_type": "audio_response",
+          "options": [],
+          "correct_option_id": "60"
+        },
+        {
+          "prompt": "Part 2. Describe a job you would like to have in the future. Record at least 60 seconds.",
+          "question_type": "audio_response",
+          "options": [],
+          "correct_option_id": "60"
+        },
+        {
+          "prompt": "Part 3. Discuss salary, changing careers, and working from home. Record at least 60 seconds.",
+          "question_type": "audio_response",
+          "options": [],
+          "correct_option_id": "60"
+        }
+      ]
+    },
+    {
+      "group_subject": "Speaking",
+      "title": "IELTS Speaking — Mock Test 5",
+      "description": "Academic Speaking mock. 15 minutes. Parts 1, 2, and 3. Each recording must be at least 60 seconds. Length is checked; this is not an examiner band.",
+      "exam_type": "IELTS",
+      "category": "Speaking - Mock Test",
+      "passing_score": 100,
+      "time_limit_seconds": 900,
+      "passage_html": null,
+      "audio_url": null,
+      "questions": [
+        {
+          "prompt": "Part 1. Answer the questions about journeys. Record at least 60 seconds.",
+          "question_type": "audio_response",
+          "options": [],
+          "correct_option_id": "60"
+        },
+        {
+          "prompt": "Part 2. Describe a short trip you took inside your own country. Record at least 60 seconds.",
+          "question_type": "audio_response",
+          "options": [],
+          "correct_option_id": "60"
+        },
+        {
+          "prompt": "Part 3. Discuss tourism, the environment, and travelling alone. Record at least 60 seconds.",
+          "question_type": "audio_response",
+          "options": [],
+          "correct_option_id": "60"
+        }
+      ]
+    }
+  ]
+}
