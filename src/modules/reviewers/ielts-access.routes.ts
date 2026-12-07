@@ -43,11 +43,16 @@ const answerKeysSchema = z.object({
   show_answer_keys: z.boolean(),
 });
 
-const MOCK_IDS = ["mock-1", "mock-2", "mock-3", "mock-4", "mock-5"] as const;
+const DAY_IDS = ["mock-1", "mock-2", "mock-3", "mock-4", "mock-5"] as const;
+const INVENTORY_SKILLS = ["listening", "reading", "writing", "speaking"] as const;
+const INVENTORY_IDS = INVENTORY_SKILLS.flatMap((skill) =>
+  DAY_IDS.map((day) => `${skill}-${day}`),
+);
+const ALLOWED_MOCK_IDS = new Set<string>([...DAY_IDS, ...INVENTORY_IDS]);
 
 const mockSessionSchema = z.object({
   mock_session_open: z.boolean(),
-  open_mock_ids: z.array(z.enum(MOCK_IDS)).optional(),
+  open_mock_ids: z.array(z.string().trim().min(1).max(40)).max(40).optional(),
 });
 
 const trackInterestSchema = z.object({
@@ -68,11 +73,15 @@ async function ensureTrackInterestTable(): Promise<void> {
 
 function normalizeOpenMockIds(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
-  return value
-    .map((item) => String(item))
-    .filter((id): id is (typeof MOCK_IDS)[number] =>
-      (MOCK_IDS as readonly string[]).includes(id),
-    );
+  const seen = new Set<string>();
+  const ids: string[] = [];
+  for (const item of value) {
+    const id = String(item);
+    if (!ALLOWED_MOCK_IDS.has(id) || seen.has(id)) continue;
+    seen.add(id);
+    ids.push(id);
+  }
+  return ids;
 }
 
 async function readCatalogSettings(): Promise<{
@@ -136,9 +145,7 @@ router.patch(
   asyncHandler(async (req: Request, res: Response) => {
     const body = mockSessionSchema.parse(req.body);
     await readCatalogSettings();
-    const openMockIds = body.mock_session_open
-      ? normalizeOpenMockIds(body.open_mock_ids ?? MOCK_IDS)
-      : [];
+    const openMockIds = normalizeOpenMockIds(body.open_mock_ids ?? []);
     if (body.mock_session_open && openMockIds.length === 0) {
       throw HttpError.badRequest("Choose at least one mock test to open");
     }
