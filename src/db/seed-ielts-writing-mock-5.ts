@@ -29,7 +29,7 @@ type SeedQuiz = {
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SEED_PATH = join(__dirname, "ielts-writing-mock-5-seed.json");
-const TITLE = "IELTS Writing — Mock Test 5";
+const TITLE = "IELTS Writing — Mock Test 5 (Archived)";
 
 async function main() {
   const raw = JSON.parse(readFileSync(SEED_PATH, "utf8")) as {
@@ -65,7 +65,7 @@ async function main() {
            description = $2,
            category = $3,
            passing_score = $4,
-           is_published = true,
+           is_published = false,
            group_id = $5,
            passage_html = $6,
            audio_url = $7,
@@ -75,7 +75,7 @@ async function main() {
         [
           quizId,
           quiz.description ?? null,
-          quiz.category ?? null,
+          quiz.category ?? "Writing - Mock Test (Archived)",
           quiz.passing_score ?? 60,
           groupId,
           quiz.passage_html?.trim() || null,
@@ -84,7 +84,7 @@ async function main() {
         ],
       );
       await client.query(`DELETE FROM reviewer_quiz_questions WHERE quiz_id = $1`, [quizId]);
-      console.log(`  updated quiz ${quizId}`);
+      console.log(`  updated archived quiz ${quizId}`);
     } else {
       const maxSort = await client.query<{ m: string }>(
         `SELECT COALESCE(MAX(sort_order), -1)::text AS m
@@ -96,7 +96,7 @@ async function main() {
         `INSERT INTO reviewer_quizzes
            (title, description, exam_type, category, passing_score, is_published,
             group_id, sort_order, passage_html, audio_url, time_limit_seconds)
-         VALUES ($1, $2, 'IELTS', $3, $4, true, $5, $6, $7, $8, $9)
+         VALUES ($1, $2, 'IELTS', $3, $4, false, $5, $6, $7, $8, $9)
          RETURNING id`,
         [
           TITLE,

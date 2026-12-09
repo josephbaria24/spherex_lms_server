@@ -1,0 +1,28 @@
+{
+  "source": "Original Academic writing practice 2",
+  "quiz": {
+    "group_subject": "Writing",
+    "title": "IELTS Writing — Mock Test 2",
+    "description": "Academic Writing mock. 60 minutes. Task 1 at least 150 words, Task 2 at least 250 words. Length is checked; this is not an examiner band.",
+    "exam_type": "IELTS",
+    "category": "Writing - Mock Test",
+    "passing_score": 100,
+    "time_limit_seconds": 3600,
+    "passage_html": null,
+    "audio_url": null,
+    "questions": [
+      {
+        "prompt": "Writing Task 1. The table shows average hours of unpaid community volunteering per week in Riverside County in 2019 and 2024. Write a report for a university lecturer. At least 150 words.",
+        "question_type": "written_response",
+        "options": [],
+        "correct_option_id": "150"
+      },
+      {
+        "prompt": "Writing Task 2. Some people think public libraries are no longer necessary because information is online. Others say libraries still have an important social role. Discuss both views and give your opinion. At least 250 words.",
+        "question_type": "written_response",
+        "options": [],
+        "correct_option_id": "250"
+      }
+    ]
+  }
+}

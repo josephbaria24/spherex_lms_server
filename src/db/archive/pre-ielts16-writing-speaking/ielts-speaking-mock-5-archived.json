@@ -1,0 +1,34 @@
+{
+  "source": "archived from pre-ielts16",
+  "quiz": {
+    "group_subject": "Speaking",
+    "title": "IELTS Speaking — Mock Test 5 (Archived)",
+    "description": "Academic Speaking mock. 15 minutes. Parts 1, 2, and 3. Each recording must be at least 60 seconds. Length is checked; this is not an examiner band.",
+    "exam_type": "IELTS",
+    "category": "Speaking - Mock Test (Archived)",
+    "passing_score": 100,
+    "time_limit_seconds": 900,
+    "passage_html": null,
+    "audio_url": null,
+    "questions": [
+      {
+        "prompt": "Part 1. Answer the questions about journeys. Record at least 60 seconds.",
+        "question_type": "audio_response",
+        "options": [],
+        "correct_option_id": "60"
+      },
+      {
+        "prompt": "Part 2. Describe a short trip you took inside your own country. Record at least 60 seconds.",
+        "question_type": "audio_response",
+        "options": [],
+        "correct_option_id": "60"
+      },
+      {
+        "prompt": "Part 3. Discuss tourism, the environment, and travelling alone. Record at least 60 seconds.",
+        "question_type": "audio_response",
+        "options": [],
+        "correct_option_id": "60"
+      }
+    ]
+  }
+}

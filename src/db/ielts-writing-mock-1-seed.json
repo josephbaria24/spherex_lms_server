@@ -1,9 +1,9 @@
 {
-  "source": "Original Academic writing practice 1",
+  "source": "IELTS_16_Academic_Writing_and_Speaking_Tests.docx (Test 1)",
   "quiz": {
     "group_subject": "Writing",
     "title": "IELTS Writing — Mock Test 1",
-    "description": "Academic Writing mock. 60 minutes. Task 1 at least 150 words, Task 2 at least 250 words. Length is checked; this is not an examiner band.",
+    "description": "Cambridge IELTS 16 Academic Writing Test 1. 60 minutes. Task 1 at least 150 words, Task 2 at least 250 words. Length is checked; this is not an examiner band.",
     "exam_type": "IELTS",
     "category": "Writing - Mock Test",
     "passing_score": 100,
@@ -12,13 +12,13 @@
     "audio_url": null,
     "questions": [
       {
-        "prompt": "Writing Task 1. The table shows the percentage of staff who cycled to work at four companies in 2016 and 2025. Write a report for a university lecturer. At least 150 words.",
+        "prompt": "Writing Task 1.\nYou should spend about 20 minutes on this task.\nThe charts below show the changes in ownership of electrical appliances and amount of time spent doing housework in households in one country between 1920 and 2019.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\nWrite at least 150 words.\n\n[Chart/diagram: /ielts-academic/writing-ielts16/task1-test1.png]",
         "question_type": "written_response",
         "options": [],
         "correct_option_id": "150"
       },
       {
-        "prompt": "Writing Task 2. Some universities require students to take a part-time job while they are studying. Do the advantages outweigh the disadvantages? At least 250 words.",
+        "prompt": "Writing Task 2.\nYou should spend about 40 minutes on this task.\nWrite about the following topic:\nIn some countries, more and more people are becoming interested in finding out about the history of the house or building they live in.\nWhat are the reasons for this?\nHow can people research this?\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\nWrite at least 250 words.",
         "question_type": "written_response",
         "options": [],
         "correct_option_id": "250"

@@ -1,0 +1,28 @@
+{
+  "source": "Original Academic writing practice 4",
+  "quiz": {
+    "group_subject": "Writing",
+    "title": "IELTS Writing — Mock Test 4",
+    "description": "Academic Writing mock. 60 minutes. Task 1 at least 150 words, Task 2 at least 250 words. Length is checked; this is not an examiner band.",
+    "exam_type": "IELTS",
+    "category": "Writing - Mock Test",
+    "passing_score": 100,
+    "time_limit_seconds": 3600,
+    "passage_html": null,
+    "audio_url": null,
+    "questions": [
+      {
+        "prompt": "Writing Task 1. The tables show visitor numbers at River Museum and Hill Gallery in 2024, and each museum's ticket income. Write a report for a university lecturer. At least 150 words.",
+        "question_type": "written_response",
+        "options": [],
+        "correct_option_id": "150"
+      },
+      {
+        "prompt": "Writing Task 2. Some parents give children a weekly allowance. Others believe children should earn money by doing household tasks. Discuss both views and give your opinion. At least 250 words.",
+        "question_type": "written_response",
+        "options": [],
+        "correct_option_id": "250"
+      }
+    ]
+  }
+}

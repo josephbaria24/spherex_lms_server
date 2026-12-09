@@ -1,10 +1,10 @@
 {
-  "source": "Original Academic speaking practice",
+  "source": "IELTS_16_Academic_Writing_and_Speaking_Tests.docx (Tests 1–4)",
   "quizzes": [
     {
       "group_subject": "Speaking",
       "title": "IELTS Speaking — Mock Test 1",
-      "description": "Academic Speaking mock. 15 minutes. Parts 1, 2, and 3. Each recording must be at least 60 seconds. Length is checked; this is not an examiner band.",
+      "description": "Cambridge IELTS 16 Academic Speaking Test 1. 15 minutes. Parts 1, 2, and 3. Each recording must be at least 60 seconds. Length is checked; this is not an examiner band.",
       "exam_type": "IELTS",
       "category": "Speaking - Mock Test",
       "passing_score": 100,
@@ -13,19 +13,19 @@
       "audio_url": null,
       "questions": [
         {
-          "prompt": "Part 1. Answer the questions about where you live. Record at least 60 seconds.",
+          "prompt": "Part 1.\nThe examiner asks you about yourself, your home, work or studies and other familiar topics.\nPeople you study/work with\nWho do you spend most time studying/working with? [Why?]\nWhat kinds of things do you study/work on with other people? [Why?]\nAre there times when you study/work better by yourself? [Why/Why not?]\nIs it important to like the people you study/work with? [Why/Why not?]\n\nRecord at least 60 seconds.",
           "question_type": "audio_response",
           "options": [],
           "correct_option_id": "60"
         },
         {
-          "prompt": "Part 2. Describe a public place in your town where you like to spend time. Record at least 60 seconds.",
+          "prompt": "Part 2.\nDescribe a tourist attraction you enjoyed visiting.\nYou should say:\nwhat this tourist attraction is\nwhen and why you visited it\nwhat you did there\nand explain why you enjoyed visiting this tourist attraction.\nYou will have to talk about the topic for one to two minutes. You have one minute to think about what you are going to say. You can make some notes to help you if you wish.\n\nRecord at least 60 seconds.",
           "question_type": "audio_response",
           "options": [],
           "correct_option_id": "60"
         },
         {
-          "prompt": "Part 3. Discuss public places, how town centres have changed, and park entrance fees. Record at least 60 seconds.",
+          "prompt": "Part 3.\nDiscussion topics:\nDifferent kinds of tourist attractions\nExample questions:\nWhat are the most popular tourist attractions in your country?\nHow do the types of tourist attractions that younger people like to visit compare with those that older people like to visit?\nDo you agree that some tourist attractions (e.g. national museums/galleries) should be free to visit?\nThe importance of international tourism\nExample questions:\nWhy is tourism important to a country?\nWhat are the benefits to individuals of visiting another country as tourists?\nHow necessary is it for tourists to learn the language of the country they're visiting?\n\nRecord at least 60 seconds.",
           "question_type": "audio_response",
           "options": [],
           "correct_option_id": "60"
@@ -35,7 +35,7 @@
     {
       "group_subject": "Speaking",
       "title": "IELTS Speaking — Mock Test 2",
-      "description": "Academic Speaking mock. 15 minutes. Parts 1, 2, and 3. Each recording must be at least 60 seconds. Length is checked; this is not an examiner band.",
+      "description": "Cambridge IELTS 16 Academic Speaking Test 2. 15 minutes. Parts 1, 2, and 3. Each recording must be at least 60 seconds. Length is checked; this is not an examiner band.",
       "exam_type": "IELTS",
       "category": "Speaking - Mock Test",
       "passing_score": 100,
@@ -44,19 +44,19 @@
       "audio_url": null,
       "questions": [
         {
-          "prompt": "Part 1. Answer the questions about food. Record at least 60 seconds.",
+          "prompt": "Part 1.\nThe examiner asks you about yourself, your home, work or studies and other familiar topics.\nFlowers and plants\nDo you have a favourite flower or plant? [Why/Why not?]\nWhat kinds of flowers and plants grow near where you live? [Why/Why not?]\nIs it important to you to have flowers and plants in your home? [Why/Why not?]\nHave you ever bought flowers for someone else? [Why/Why not?]\n\nRecord at least 60 seconds.",
           "question_type": "audio_response",
           "options": [],
           "correct_option_id": "60"
         },
         {
-          "prompt": "Part 2. Describe a meal you prepared for other people. Record at least 60 seconds.",
+          "prompt": "Part 2.\nDescribe a review you read about a product or service.\nYou should say:\nwhere you read the review\nwhat the product or service was\nwhat information the review gave about the product or service\nand explain what you did as a result of reading this review.\nYou will have to talk about the topic for one to two minutes. You have one minute to think about what you are going to say. You can make some notes to help you if you wish.\n\nRecord at least 60 seconds.",
           "question_type": "audio_response",
           "options": [],
           "correct_option_id": "60"
         },
         {
-          "prompt": "Part 3. Discuss cooking, food waste, and teaching children to cook. Record at least 60 seconds.",
+          "prompt": "Part 3.\nDiscussion topics:\nOnline reviews\nExample questions:\nWhat kinds of things do people write online reviews about in your country?\nWhy do some people write online reviews?\nDo you think that online reviews are good for both shoppers and companies?\nCustomer service\nExample questions:\nWhat do you think it might be like to work in a customer service job?\nDo you agree that customers are more likely to complain nowadays?\nHow important is it for companies to take all customer complaints seriously?\n\nRecord at least 60 seconds.",
           "question_type": "audio_response",
           "options": [],
           "correct_option_id": "60"
@@ -66,7 +66,7 @@
     {
       "group_subject": "Speaking",
       "title": "IELTS Speaking — Mock Test 3",
-      "description": "Academic Speaking mock. 15 minutes. Parts 1, 2, and 3. Each recording must be at least 60 seconds. Length is checked; this is not an examiner band.",
+      "description": "Cambridge IELTS 16 Academic Speaking Test 3. 15 minutes. Parts 1, 2, and 3. Each recording must be at least 60 seconds. Length is checked; this is not an examiner band.",
       "exam_type": "IELTS",
       "category": "Speaking - Mock Test",
       "passing_score": 100,
@@ -75,19 +75,19 @@
       "audio_url": null,
       "questions": [
         {
-          "prompt": "Part 1. Answer the questions about studying. Record at least 60 seconds.",
+          "prompt": "Part 1.\nThe examiner asks you about yourself, your home, work or studies and other familiar topics.\nSummer\nIs summer your favourite time of year? [Why/Why not?]\nWhat do you do in summer when the weather's very hot? [Why?]\nDo you go on holiday every summer? [Why/Why not?]\nDid you enjoy the summer holidays when you were at school? [Why/Why not?]\n\nRecord at least 60 seconds.",
           "question_type": "audio_response",
           "options": [],
           "correct_option_id": "60"
         },
         {
-          "prompt": "Part 2. Describe a class or course that you found useful. Record at least 60 seconds.",
+          "prompt": "Part 2.\nDescribe a luxury item you would like to own in the future.\nYou should say:\nwhat item you would like to own\nwhat this item looks like\nwhy you would like to own this item\nand explain whether you think you will ever own this item.\nYou will have to talk about the topic for one to two minutes. You have one minute to think about what you are going to say. You can make some notes to help you if you wish.\n\nRecord at least 60 seconds.",
           "question_type": "audio_response",
           "options": [],
           "correct_option_id": "60"
         },
         {
-          "prompt": "Part 3. Discuss teachers, exams, and returning to study as an adult. Record at least 60 seconds.",
+          "prompt": "Part 3.\nDiscussion topics:\nExpensive items\nExample questions:\nWhich expensive items would many young people (in your country) like to buy?\nHow do the expensive items that younger people want to buy differ from those that older people want to buy?\nDo you think that people are more likely to buy expensive items for their friends or for themselves?\nRich people\nExample questions:\nHow difficult is it to become very rich in today’s world?\nDo you agree that money does not necessarily bring happiness?\nIn what ways might rich people use their money to help society?\n\nRecord at least 60 seconds.",
           "question_type": "audio_response",
           "options": [],
           "correct_option_id": "60"
@@ -97,7 +97,7 @@
     {
       "group_subject": "Speaking",
       "title": "IELTS Speaking — Mock Test 4",
-      "description": "Academic Speaking mock. 15 minutes. Parts 1, 2, and 3. Each recording must be at least 60 seconds. Length is checked; this is not an examiner band.",
+      "description": "Cambridge IELTS 16 Academic Speaking Test 4. 15 minutes. Parts 1, 2, and 3. Each recording must be at least 60 seconds. Length is checked; this is not an examiner band.",
       "exam_type": "IELTS",
       "category": "Speaking - Mock Test",
       "passing_score": 100,
@@ -106,50 +106,19 @@
       "audio_url": null,
       "questions": [
         {
-          "prompt": "Part 1. Answer the questions about work. Record at least 60 seconds.",
+          "prompt": "Part 1.\nThe examiner asks you about yourself, your home, work or studies and other familiar topics.\nFast food\nWhat kinds of fast food have you tried? [Why/Why not?]\nDo you ever use a microwave to cook food quickly? [Why/Why not?]\nHow popular are fast food restaurants where you live? [Why/Why not?]\nWhen would you go to a fast-food restaurant? [Why/Why not?]\n\nRecord at least 60 seconds.",
           "question_type": "audio_response",
           "options": [],
           "correct_option_id": "60"
         },
         {
-          "prompt": "Part 2. Describe a job you would like to have in the future. Record at least 60 seconds.",
+          "prompt": "Part 2.\nDescribe some technology (e.g. an app, phone, software program) that you decided to stop using.\nYou should say:\nwhen and where you got this technology\nwhy you started using this technology\nwhy you decided to stop using it\nand explain how you feel about the decision you made.\nYou will have to talk about the topic for one to two minutes. You have one minute to think about what you are going to say. You can make some notes to help you if you wish.\n\nRecord at least 60 seconds.",
           "question_type": "audio_response",
           "options": [],
           "correct_option_id": "60"
         },
         {
-          "prompt": "Part 3. Discuss salary, changing careers, and working from home. Record at least 60 seconds.",
-          "question_type": "audio_response",
-          "options": [],
-          "correct_option_id": "60"
-        }
-      ]
-    },
-    {
-      "group_subject": "Speaking",
-      "title": "IELTS Speaking — Mock Test 5",
-      "description": "Academic Speaking mock. 15 minutes. Parts 1, 2, and 3. Each recording must be at least 60 seconds. Length is checked; this is not an examiner band.",
-      "exam_type": "IELTS",
-      "category": "Speaking - Mock Test",
-      "passing_score": 100,
-      "time_limit_seconds": 900,
-      "passage_html": null,
-      "audio_url": null,
-      "questions": [
-        {
-          "prompt": "Part 1. Answer the questions about journeys. Record at least 60 seconds.",
-          "question_type": "audio_response",
-          "options": [],
-          "correct_option_id": "60"
-        },
-        {
-          "prompt": "Part 2. Describe a short trip you took inside your own country. Record at least 60 seconds.",
-          "question_type": "audio_response",
-          "options": [],
-          "correct_option_id": "60"
-        },
-        {
-          "prompt": "Part 3. Discuss tourism, the environment, and travelling alone. Record at least 60 seconds.",
+          "prompt": "Part 3.\nDiscussion topics:\nComputer games\nExample questions:\nWhat kinds of computer games do people play in your country?\nWhy do people enjoy playing computer games?\nDo you think that all computer games should have a minimum age for players?\nTechnology in the classroom\nExample questions:\nIn what ways can technology in the classroom be helpful?\nDo you agree that students are often better at using technology than their teachers?\nDo you believe that computers will ever replace human teachers?\n\nRecord at least 60 seconds.",
           "question_type": "audio_response",
           "options": [],
           "correct_option_id": "60"

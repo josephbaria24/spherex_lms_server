@@ -1,0 +1,28 @@
+{
+  "source": "Original Academic writing practice 3",
+  "quiz": {
+    "group_subject": "Writing",
+    "title": "IELTS Writing — Mock Test 3",
+    "description": "Academic Writing mock. 60 minutes. Task 1 at least 150 words, Task 2 at least 250 words. Length is checked; this is not an examiner band.",
+    "exam_type": "IELTS",
+    "category": "Writing - Mock Test",
+    "passing_score": 100,
+    "time_limit_seconds": 3600,
+    "passage_html": null,
+    "audio_url": null,
+    "questions": [
+      {
+        "prompt": "Writing Task 1. The tables show how people in a coastal town travelled to work in 2010 and 2024, and the average journey time. Write a report for a university lecturer. At least 150 words.",
+        "question_type": "written_response",
+        "options": [],
+        "correct_option_id": "150"
+      },
+      {
+        "prompt": "Writing Task 2. In many countries, people are living longer. What problems does this cause, and what can be done? At least 250 words.",
+        "question_type": "written_response",
+        "options": [],
+        "correct_option_id": "250"
+      }
+    ]
+  }
+}

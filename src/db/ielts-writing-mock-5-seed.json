@@ -1,11 +1,11 @@
 {
-  "source": "Original Academic writing practice 5",
+  "source": "Original Academic writing practice 5 [ARCHIVED — replaced by IELTS 16 Tests 1–4]",
   "quiz": {
     "group_subject": "Writing",
-    "title": "IELTS Writing — Mock Test 5",
+    "title": "IELTS Writing — Mock Test 5 (Archived)",
     "description": "Academic Writing mock. 60 minutes. Task 1 at least 150 words, Task 2 at least 250 words. Length is checked; this is not an examiner band.",
     "exam_type": "IELTS",
-    "category": "Writing - Mock Test",
+    "category": "Writing - Mock Test (Archived)",
     "passing_score": 100,
     "time_limit_seconds": 3600,
     "passage_html": null,
@@ -23,6 +23,7 @@
         "options": [],
         "correct_option_id": "250"
       }
-    ]
+    ],
+    "is_published": false
   }
 }

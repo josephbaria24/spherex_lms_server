@@ -36,7 +36,9 @@
     "db:seed:ielts-writing-mock-4": "tsx src/db/seed-ielts-writing-mock-4.ts",
     "db:seed:ielts-writing-mock-5": "tsx src/db/seed-ielts-writing-mock-5.ts",
     "db:seed:ielts-speaking-mocks": "tsx src/db/seed-ielts-speaking-mocks.ts",
+    "db:archive:ielts-writing-speaking": "tsx src/db/archive-ielts-writing-speaking.ts",
     "db:seed:ielts-productive": "tsx src/db/seed-ielts-productive.ts",
+    "db:seed:ielts16-writing-speaking": "tsx src/db/archive-ielts-writing-speaking.ts && tsx src/db/seed-ielts-writing-mock-1.ts && tsx src/db/seed-ielts-writing-mock-2.ts && tsx src/db/seed-ielts-writing-mock-3.ts && tsx src/db/seed-ielts-writing-mock-4.ts && tsx src/db/seed-ielts-writing-mock-5.ts && tsx src/db/seed-ielts-speaking-mocks.ts",
     "db:seed:scorm": "tsx scripts/seed-scorm-course.ts"
   },
   "dependencies": {
