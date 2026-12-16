@@ -325,18 +325,11 @@ router.post(
       referenceId: requestId,
     });
 
-    const { STAFF_COMPLETION_EMAILS } = await import("../../lib/completion-alerts.js");
-    const recipients = [
-      ...new Set(
-        [env.supportEmail, ...STAFF_COMPLETION_EMAILS]
-          .map((address) => address.trim().toLowerCase())
-          .filter(Boolean),
-      ),
-    ];
+    const { staffRecipients } = await import("../../lib/completion-alerts.js");
     let mailed = false;
     try {
       const mail = await sendMail({
-        to: recipients.join(", "),
+        to: staffRecipients([env.supportEmail]),
         replyTo: body.email,
         subject: `IELTS access request — ${body.training}`,
         text: [

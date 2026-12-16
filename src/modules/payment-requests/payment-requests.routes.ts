@@ -178,13 +178,14 @@ router.post(
       ].join("\n"),
     });
 
-    if (env.adminNotifyEmail) {
-      await sendMail({
-        to: env.adminNotifyEmail,
-        subject: `New payment request ${pr.transaction_number}`,
-        text: `New request for ${row.title} from ${pr.full_name} <${pr.email}> — ${formatPhp(pr.amount_cents)}`,
-      });
-    }
+    const { notifyStaffCourseAccessRequested } = await import("../../lib/completion-alerts.js");
+    await notifyStaffCourseAccessRequested({
+      transactionNumber: pr.transaction_number,
+      courseTitle: row.title,
+      fullName: pr.full_name,
+      email: pr.email,
+      amountLabel: formatPhp(pr.amount_cents),
+    });
 
     const adminIds = await listAdminUserIds();
     await notifyUsers(adminIds, {
@@ -282,13 +283,13 @@ router.post(
       ].join("\n"),
     });
 
-    if (env.adminNotifyEmail) {
-      await sendMail({
-        to: env.adminNotifyEmail,
-        subject: `Receipt uploaded — ${pr.transaction_number}`,
-        text: `${pr.full_name} uploaded a receipt for ${pr.course_title}. Review in Admin → Payment requests.`,
-      });
-    }
+    const { notifyStaffReceiptUploaded } = await import("../../lib/completion-alerts.js");
+    await notifyStaffReceiptUploaded({
+      transactionNumber: pr.transaction_number,
+      courseTitle: pr.course_title ?? "a course",
+      fullName: pr.full_name,
+      email: pr.email,
+    });
 
     const adminIds = await listAdminUserIds();
     await notifyUsers(adminIds, {

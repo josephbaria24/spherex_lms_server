@@ -167,6 +167,13 @@ router.post(
       verification_email_sent = false;
     }
 
+    const { notifyStaffAccountCreated } = await import("../../lib/completion-alerts.js");
+    void notifyStaffAccountCreated({
+      userId: user.id,
+      email: user.email,
+      name: user.full_name?.trim() || user.name?.trim() || user.email,
+    });
+
     const token = issueSession(res, user);
     res.status(201).json({ user: publicUser(user), token, verification_email_sent });
   }),
