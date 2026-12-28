@@ -1,7 +1,6 @@
 import { Router, type Request, type Response } from "express";
-import crypto from "node:crypto";
 import { z } from "zod";
-import { env } from "../../config/env.js";
+import { buildMaterialFileUrl } from "../../lib/material-files.js";
 import { query } from "../../config/db.js";
 import { asyncHandler } from "../../utils/asyncHandler.js";
 import { HttpError } from "../../utils/httpError.js";
@@ -43,24 +42,6 @@ const ADMIN_SELECT = `
   file_url, external_url, is_published, uploaded_by,
   created_at, updated_at`;
 
-function cleanPath(p: string): string {
-  return p.replace(/^\/+/, "").replace(/\.\.+/g, "");
-}
-
-function buildSignedUrl(filePath: string): string {
-  if (!env.bunny.pullZone || !env.bunny.securityKey) {
-    throw HttpError.badRequest("Bunny pull zone is not configured");
-  }
-  const safePath = cleanPath(filePath);
-  const expires = Math.floor(Date.now() / 1000) + 300;
-  const token = crypto
-    .createHash("md5")
-    .update(env.bunny.securityKey + safePath + expires)
-    .digest("hex");
-  const pullZone = env.bunny.pullZone.replace(/\/$/, "");
-  return `${pullZone}/${safePath}?token=${token}&expires=${expires}`;
-}
-
 const router = Router();
 
 // GET /reviewers/public — published materials for landing page (no auth)
@@ -94,7 +75,7 @@ router.get(
   }),
 );
 
-// POST /reviewers/public/:id/download — signed Bunny URL for published file (no auth)
+// POST /reviewers/public/:id/download — signed download URL for published file (no auth)
 router.post(
   "/public/:id/download",
   validate(idParam, "params"),
@@ -139,7 +120,7 @@ router.post(
       throw HttpError.badRequest("No downloadable file for this material");
     }
 
-    res.json({ url: buildSignedUrl(material.file_url), external: false });
+    res.json({ url: buildMaterialFileUrl(material.file_url), external: false });
   }),
 );
 
@@ -199,7 +180,7 @@ router.get(
   }),
 );
 
-// POST /reviewers  (admin) — create; file_url may be empty until Bunny upload completes
+// POST /reviewers  (admin) — create; file_url may be empty until the file upload completes
 router.post(
   "/",
   requireAuth,

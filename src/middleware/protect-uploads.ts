@@ -1,4 +1,5 @@
 import type { Request, Response, NextFunction } from "express";
+import { posix } from "node:path";
 import { HttpError } from "../utils/httpError.js";
 import { isAdmin } from "../lib/roles.js";
 
@@ -19,6 +20,20 @@ export function protectUploads(req: Request, _res: Response, next: NextFunction)
     first === "ielts-speaking"
   ) {
     next();
+    return;
+  }
+
+  // Material files are only served through signed /api/files/download links.
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(req.path || "");
+  } catch {
+    next(HttpError.badRequest("Invalid path"));
+    return;
+  }
+  const normalized = posix.normalize(decoded.replace(/\\/g, "/")).replace(/^\/+/, "");
+  if (normalized.split("/")[0]?.toLowerCase() === "material-files") {
+    next(HttpError.notFound("File not found"));
     return;
   }
 

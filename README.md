@@ -35,7 +35,6 @@ Then edit `.env`:
 | `JWT_SECRET` | A long random string; rotate to invalidate all sessions |
 | `CLIENT_ORIGIN` | The Next.js dev URL, default `http://localhost:3000` |
 | `COOKIE_SECURE` | `true` in production behind HTTPS |
-| `BUNNY_*` | Move these from `lms-client/.env.local` to here |
 
 ### 3. Create the database
 
@@ -132,12 +131,13 @@ All routes are mounted under `/api`. JSON bodies. Auth via cookie `spherex_sessi
 | PATCH | `/:id` | Admin |
 | DELETE | `/:id` | Admin |
 
-### Bunny.net — `/api/bunny`
+### Material files — `/api/files`
 
 | Method | Path | Notes |
 |---|---|---|
-| POST | `/upload` | Multipart `file` + `path` (admin) |
-| POST | `/signed-url` | Body `{ filePath, materialId?, courseId? }` (auth, enrollment-gated for non-admin if `courseId` present) |
+| POST | `/upload` | Multipart `file` + `path`, stored in `UPLOADS_DIR/material-files` (staff) |
+| POST | `/signed-url` | Body `{ filePath }` (auth, enrollment-gated for course materials) |
+| GET | `/download` | Serves a file for a valid signed link |
 
 ## Migrating the Next.js client
 
@@ -186,7 +186,7 @@ src/
     materials/               CRUD
     certificates/            list, create, delete
     training/                CRUD
-    bunny/                   upload + signed-url
+    files/                   material upload + signed download
   utils/
     asyncHandler.ts
     httpError.ts

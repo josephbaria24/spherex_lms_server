@@ -32,13 +32,6 @@ export const env = {
 
   uploadsDir: optional(process.env.UPLOADS_DIR, "uploads"),
 
-  bunny: {
-    storageZone: process.env.BUNNY_STORAGE_ZONE ?? "",
-    storagePassword: process.env.BUNNY_STORAGE_PASSWORD ?? "",
-    storageRegion: optional(process.env.BUNNY_STORAGE_REGION, "sg"),
-    pullZone: process.env.BUNNY_PULL_ZONE ?? "",
-    securityKey: process.env.BUNNY_SECURITY_KEY ?? "",
-  },
 
   smtp: {
     host: process.env.SMTP_HOST ?? "",

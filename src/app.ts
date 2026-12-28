@@ -23,7 +23,7 @@ import ieltsAccessRoutes from "./modules/reviewers/ielts-access.routes.js";
 import { createReviewerGroupRouter } from "./modules/reviewers/reviewer-groups.routes.js";
 import certificateRoutes from "./modules/certificates/certificates.routes.js";
 import trainingRoutes from "./modules/training/training.routes.js";
-import bunnyRoutes from "./modules/bunny/bunny.routes.js";
+import filesRoutes from "./modules/files/files.routes.js";
 import teacherRoutes from "./modules/teacher/teacher.routes.js";
 import organizationRoutes from "./modules/organizations/organizations.routes.js";
 import orgAdminRoutes from "./modules/org-admin/org-admin.routes.js";
@@ -109,7 +109,7 @@ export function createApp(): Express {
   app.use("/api/admin", adminDashboardRoutes);
   app.use("/api/admin/organizations", adminOrganizationsRoutes);
   app.use("/api/learn", learnRoutes);
-  app.use("/api/bunny", bunnyRoutes);
+  app.use("/api/files", filesRoutes);
   app.use("/api/payment-requests", paymentRequestRoutes);
   app.use("/api/notifications", notificationRoutes);
 
