@@ -14,9 +14,11 @@ async function main() {
     process.exit(1);
   }
 
-  const server = app.listen(env.port, () => {
-    logger.info({ port: env.port }, "server listening");
-  });
+  const host = process.env.HOST || (process.env.NODE_ENV === "production" ? "127.0.0.1" : undefined);
+  const onListen = () => {
+    logger.info({ port: env.port, host }, "server listening");
+  };
+  const server = host ? app.listen(env.port, host, onListen) : app.listen(env.port, onListen);
 
   const shutdown = async (signal: string) => {
     logger.info({ signal }, "shutting down");
