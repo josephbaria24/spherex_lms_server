@@ -17,6 +17,16 @@ import {
   scoreReviewerQuiz,
   shouldReportIeltsBand,
 } from "../../lib/reviewer-quiz-scoring.js";
+import {
+  buildRubric,
+  computeReview,
+  ensureReviewColumn,
+  NEEDS_REVIEW_SQL,
+  PENDING_REVIEW_SQL,
+  reviewSkill,
+  type StoredReview,
+} from "../../lib/ielts-review.js";
+import { createNotification } from "../../lib/notifications.js";
 import { handleReviewerPdfImportUpload } from "../../middleware/reviewer-pdf-import-upload.js";
 import {
   cleanupTempPdf,
@@ -123,6 +133,12 @@ const listQuery = z.object({
 
 const submitSchema = z.object({
   answers: z.record(z.string(), z.string()),
+});
+
+const reviewSchema = z.object({
+  scores: z.record(z.string(), z.record(z.string(), z.number().min(0).max(9))),
+  feedback: z.string().trim().max(5000).default(""),
+  passed: z.boolean(),
 });
 
 async function getReviewerQuiz(quizId: string, includeAnswers: boolean) {
@@ -349,7 +365,10 @@ export function createReviewerQuizRouter(): Router {
       if (questions.rows.length === 0) throw HttpError.badRequest("Quiz has no questions");
 
       const result = scoreReviewerQuiz(questions.rows, answers);
-      const pendingReview = questions.rows.every((question) => question.question_type === "audio_response");
+      const review_skill = reviewSkill(quiz.exam_type, questions.rows);
+      const pendingReview =
+        review_skill != null ||
+        questions.rows.every((question) => question.question_type === "audio_response");
       const passed = pendingReview ? false : result.score >= quiz.passing_score;
       const band_score = pendingReview
         ? null
@@ -368,6 +387,7 @@ export function createReviewerQuizRouter(): Router {
         score: pendingReview ? null : result.score,
         passed,
         pending_review: pendingReview,
+        review_skill,
         passing_score: quiz.passing_score,
         correct: result.correct,
         total: result.total,
@@ -383,6 +403,7 @@ export function createReviewerQuizRouter(): Router {
     requireIeltsStaff,
     validate(listQuery, "query"),
     asyncHandler(async (req: Request, res: Response) => {
+      await ensureReviewColumn();
       const filters = listQuery.parse(req.query);
       const where: string[] = [];
       const values: unknown[] = [];
@@ -427,13 +448,8 @@ export function createReviewerQuizRouter(): Router {
                 COALESCE(NULLIF(g.subject, ''), NULLIF(g.title, ''), q.category, 'Practice') AS skill,
                 u.id AS user_id, u.email AS user_email,
                 COALESCE(NULLIF(u.full_name, ''), NULLIF(u.name, ''), u.email, 'Guest') AS user_name,
-                (
-                  NOT a.passed
-                  AND EXISTS (
-                    SELECT 1 FROM reviewer_quiz_questions qq
-                     WHERE qq.quiz_id = q.id AND qq.question_type = 'audio_response'
-                  )
-                ) AS pending_review
+                ${NEEDS_REVIEW_SQL} AS needs_review,
+                ${PENDING_REVIEW_SQL} AS pending_review
            FROM reviewer_quiz_attempts a
            JOIN reviewer_quizzes q ON q.id = a.quiz_id
            LEFT JOIN reviewer_quiz_groups g ON g.id = q.group_id
@@ -458,8 +474,11 @@ export function createReviewerQuizRouter(): Router {
     requireIeltsStaff,
     validate(idParam, "params"),
     asyncHandler(async (req: Request, res: Response) => {
+      await ensureReviewColumn();
       const { id } = idParam.parse(req.params);
       const attemptResult = await query<{
+        review: StoredReview | null;
+        passage_html: string | null;
         id: string;
         quiz_id: string;
         score: number;
@@ -473,8 +492,8 @@ export function createReviewerQuizRouter(): Router {
         user_email: string | null;
         user_name: string;
       }>(
-        `SELECT a.id, a.quiz_id, a.score, a.passed, a.band_score, a.created_at, a.answers,
-                q.title AS quiz_title, q.category, q.exam_type,
+        `SELECT a.id, a.quiz_id, a.score, a.passed, a.band_score, a.created_at, a.answers, a.review,
+                q.title AS quiz_title, q.category, q.exam_type, q.passage_html,
                 u.email AS user_email,
                 COALESCE(NULLIF(u.full_name, ''), NULLIF(u.name, ''), u.email, 'Guest') AS user_name
            FROM reviewer_quiz_attempts a
@@ -604,7 +623,15 @@ export function createReviewerQuizRouter(): Router {
         answers,
       );
 
+      const rubric = buildRubric(
+        { exam_type: attempt.exam_type, title: attempt.quiz_title, category: attempt.category },
+        questions.rows,
+      );
+
       res.json({
+        rubric,
+        review: attempt.review,
+        passage_html: rubric ? attempt.passage_html : null,
         attempt: {
           id: attempt.id,
           quiz_id: attempt.quiz_id,
@@ -621,6 +648,76 @@ export function createReviewerQuizRouter(): Router {
         summary: scored,
         items,
       });
+    }),
+  );
+
+  // PUT /reviewers/quizzes/attempts/:id/review — trainer score for IELTS Writing/Speaking
+  router.put(
+    "/quizzes/attempts/:id/review",
+    requireAuth,
+    requireIeltsStaff,
+    validate(idParam, "params"),
+    validate(reviewSchema),
+    asyncHandler(async (req: Request, res: Response) => {
+      await ensureReviewColumn();
+      const { id } = idParam.parse(req.params);
+      const body = reviewSchema.parse(req.body);
+      const found = await query<{
+        quiz_id: string;
+        user_id: string | null;
+        title: string;
+        category: string | null;
+        exam_type: string;
+      }>(
+        `SELECT a.quiz_id, a.user_id, q.title, q.category, q.exam_type
+           FROM reviewer_quiz_attempts a
+           JOIN reviewer_quizzes q ON q.id = a.quiz_id
+          WHERE a.id = $1`,
+        [id],
+      );
+      const attempt = found.rows[0];
+      if (!attempt) throw HttpError.notFound("Attempt not found");
+      const questions = await query<{
+        id: string;
+        prompt: string;
+        question_type: string;
+        correct_option_id: string;
+      }>(
+        `SELECT id, prompt, question_type, correct_option_id
+           FROM reviewer_quiz_questions
+          WHERE quiz_id = $1
+          ORDER BY sort_order ASC, id ASC`,
+        [attempt.quiz_id],
+      );
+      const rubric = buildRubric(attempt, questions.rows);
+      if (!rubric) throw HttpError.badRequest("Only IELTS Writing and Speaking attempts can be scored");
+
+      const review: StoredReview = {
+        ...computeReview(rubric, body.scores),
+        feedback: body.feedback,
+        reviewed_by: req.user!.sub,
+        reviewed_at: new Date().toISOString(),
+      };
+      const score = Math.round((review.overall / 9) * 100);
+      await query(
+        `UPDATE reviewer_quiz_attempts
+            SET review = $2, band_score = $3, score = $4, passed = $5
+          WHERE id = $1`,
+        [id, JSON.stringify(review), review.overall, score, body.passed],
+      );
+
+      if (attempt.user_id) {
+        await createNotification({
+          userId: attempt.user_id,
+          type: "ielts.review_scored",
+          title: "IELTS result ready",
+          body: `${attempt.title}: band ${review.overall.toFixed(1)}.`,
+          link: "/ielts#certificate",
+          referenceId: id,
+        }).catch((err) => console.error("[ielts] review notification failed:", err));
+      }
+
+      res.json({ review, score, passed: body.passed, band_score: review.overall });
     }),
   );
 

@@ -9,6 +9,7 @@ import {
   issueIeltsCertificate,
   listIeltsLearnersProgress,
   loadIeltsProgress,
+  loadIeltsReviews,
 } from "../../lib/ielts-certificate.js";
 
 const router = Router();
@@ -38,11 +39,13 @@ router.get(
     const tests = await loadIeltsProgress(userId);
     const passed = tests.filter((test) => test.passed).length;
     const certificate = await getIeltsCertificate(userId);
+    const reviews = await loadIeltsReviews(userId);
     res.json({
       total: tests.length,
       passed,
       eligible: tests.length > 0 && passed === tests.length,
       tests,
+      reviews,
       certificate: certificate
         ? {
             id: certificate.id,

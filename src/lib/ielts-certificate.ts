@@ -3,6 +3,7 @@ import { query } from "../config/db.js";
 import { HttpError } from "../utils/httpError.js";
 import { createNotification } from "./notifications.js";
 import { appUrl } from "./mailer.js";
+import { ensureReviewColumn, NEEDS_REVIEW_SQL, PENDING_REVIEW_SQL, type StoredReview } from "./ielts-review.js";
 
 export type IeltsCertResult = {
   quiz_id: string;
@@ -128,7 +129,40 @@ export type IeltsUserMonitor = {
 };
 
 /** Admin: IELTS progress for one learner (Users sheet + Progress tab). */
+/** Learner: Writing and Speaking submissions with any trainer scores. */
+export async function loadIeltsReviews(userId: string) {
+  await ensureReviewColumn();
+  const result = await query<{
+    id: string;
+    title: string;
+    created_at: Date;
+    review: StoredReview | null;
+  }>(
+    `SELECT a.id, q.title, a.created_at, a.review
+       FROM reviewer_quiz_attempts a
+       JOIN reviewer_quizzes q ON q.id = a.quiz_id
+      WHERE a.user_id = $1 AND ${NEEDS_REVIEW_SQL}
+      ORDER BY a.created_at DESC
+      LIMIT 20`,
+    [userId],
+  );
+  return result.rows.map((row) => ({
+    id: row.id,
+    title: row.title,
+    created_at: row.created_at.toISOString(),
+    review: row.review
+      ? {
+          overall: row.review.overall,
+          sections: row.review.sections,
+          feedback: row.review.feedback,
+          reviewed_at: row.review.reviewed_at,
+        }
+      : null,
+  }));
+}
+
 export async function getIeltsUserMonitor(userId: string): Promise<IeltsUserMonitor> {
+  await ensureReviewColumn();
   const [tests, certificate, attemptsRes, skillMeta] = await Promise.all([
     loadIeltsProgress(userId),
     getIeltsCertificate(userId),
@@ -146,13 +180,7 @@ export async function getIeltsUserMonitor(userId: string): Promise<IeltsUserMoni
       `SELECT a.id, q.title AS quiz_title,
               COALESCE(NULLIF(g.subject, ''), NULLIF(g.title, ''), q.category, 'Practice') AS skill,
               a.score, a.passed, a.band_score, a.created_at, a.quiz_id,
-              (
-                NOT a.passed
-                AND EXISTS (
-                  SELECT 1 FROM reviewer_quiz_questions qq
-                   WHERE qq.quiz_id = q.id AND qq.question_type = 'audio_response'
-                )
-              ) AS pending_review
+              ${PENDING_REVIEW_SQL} AS pending_review
          FROM reviewer_quiz_attempts a
          JOIN reviewer_quizzes q ON q.id = a.quiz_id AND q.exam_type = 'IELTS'
          LEFT JOIN reviewer_quiz_groups g ON g.id = q.group_id
@@ -161,13 +189,9 @@ export async function getIeltsUserMonitor(userId: string): Promise<IeltsUserMoni
         LIMIT 40`,
       [userId],
     ),
-    query<{ id: string; skill: string; is_speaking: boolean }>(
+    query<{ id: string; skill: string }>(
       `SELECT q.id,
-              COALESCE(NULLIF(g.subject, ''), NULLIF(g.title, ''), 'Practice') AS skill,
-              EXISTS (
-                SELECT 1 FROM reviewer_quiz_questions qq
-                 WHERE qq.quiz_id = q.id AND qq.question_type = 'audio_response'
-              ) AS is_speaking
+              COALESCE(NULLIF(g.subject, ''), NULLIF(g.title, ''), 'Practice') AS skill
          FROM reviewer_quizzes q
          LEFT JOIN reviewer_quiz_groups g ON g.id = q.group_id
         WHERE q.exam_type = 'IELTS'
@@ -217,7 +241,7 @@ export async function getIeltsUserMonitor(userId: string): Promise<IeltsUserMoni
     }
     if (attemptedByQuiz.has(quiz.id)) {
       bucket.attempted += 1;
-      if (!test?.passed && quiz.is_speaking) bucket.pending += 1;
+      if (attemptedByQuiz.get(quiz.id)?.pending) bucket.pending += 1;
     }
   }
 
@@ -284,19 +308,15 @@ export async function getIeltsUserMonitor(userId: string): Promise<IeltsUserMoni
 export async function listIeltsLearnersProgress(
   search?: string,
 ): Promise<{ total_sets: number; total_users: number; learners: IeltsLearnerProgress[] }> {
+  await ensureReviewColumn();
   const published = await query<{
     id: string;
     title: string;
     skill: string;
-    is_speaking: boolean;
   }>(
     `SELECT q.id,
             q.title,
-            COALESCE(NULLIF(g.subject, ''), NULLIF(g.title, ''), 'Practice') AS skill,
-            EXISTS (
-              SELECT 1 FROM reviewer_quiz_questions qq
-               WHERE qq.quiz_id = q.id AND qq.question_type = 'audio_response'
-            ) AS is_speaking
+            COALESCE(NULLIF(g.subject, ''), NULLIF(g.title, ''), 'Practice') AS skill
        FROM reviewer_quizzes q
        LEFT JOIN reviewer_quiz_groups g ON g.id = q.group_id
       WHERE q.exam_type = 'IELTS'
@@ -315,7 +335,7 @@ export async function listIeltsLearnersProgress(
   const quizMeta = new Map(
     published.rows.map((row) => [
       row.id,
-      { skill: row.skill, is_speaking: row.is_speaking, title: row.title },
+      { skill: row.skill, title: row.title },
     ]),
   );
 
@@ -336,6 +356,7 @@ export async function listIeltsLearnersProgress(
     quiz_id: string;
     attempt_count: number;
     ever_passed: boolean;
+    has_pending: boolean;
     best_score: number | null;
     best_band: string | number | null;
     last_at: Date;
@@ -348,6 +369,7 @@ export async function listIeltsLearnersProgress(
             a.quiz_id,
             COUNT(*)::int AS attempt_count,
             BOOL_OR(a.passed) AS ever_passed,
+            BOOL_OR(${PENDING_REVIEW_SQL}) AS has_pending,
             MAX(a.score)::int AS best_score,
             MAX(a.band_score) AS best_band,
             MAX(a.created_at) AS last_at,
@@ -468,7 +490,8 @@ export async function listIeltsLearnersProgress(
       if (row.ever_passed) {
         acc.passed_sets += 1;
         skillAcc.passed_sets += 1;
-      } else if (meta?.is_speaking) {
+      }
+      if (row.has_pending) {
         acc.pending_speaking += 1;
         skillAcc.pending_review += 1;
       }

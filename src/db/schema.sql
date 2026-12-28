@@ -182,6 +182,8 @@ CREATE TABLE IF NOT EXISTS reviewer_quiz_attempts (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+ALTER TABLE reviewer_quiz_attempts ADD COLUMN IF NOT EXISTS review JSONB;
+
 CREATE INDEX IF NOT EXISTS reviewer_quizzes_exam_type_idx ON reviewer_quizzes (exam_type);
 CREATE INDEX IF NOT EXISTS reviewer_quizzes_published_idx ON reviewer_quizzes (is_published)
   WHERE is_published = true;
